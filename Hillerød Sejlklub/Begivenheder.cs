@@ -11,9 +11,9 @@ using System.Text;
     public DateTime EndTime { get; set; }
     public string Location { get; set; }        
 
-    public string Picture { get; set; }
+   // public string Picture { get; set; }
 
-    public Begivenheder(int id,string name,string description,DateTime startTime,DateTime endTime,string location, string picture)
+    public Begivenheder(int id,string name,string description,DateTime startTime,DateTime endTime,string location)
     {
         
         EventName = name;
@@ -21,12 +21,12 @@ using System.Text;
         StartTime = startTime;
         EndTime = endTime;
         Location = location;
-        Picture = picture;
+        
     }   
 
     public override string ToString()
     { 
     
-        return $"Id: {Id}\nNavn: {Event Name}\nBeskrivelse: {Description}\nStarttid: {StartTime}\nSluttid: {EndTime}\nLokation:{Location}";
+        return $"Navn: {EventName}\nBeskrivelse: {Description}\nStarttid: {StartTime}\nSluttid: {EndTime}\nLokation:{Location}";
     }
 }
