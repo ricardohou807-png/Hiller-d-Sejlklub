@@ -8,6 +8,13 @@ namespace Hillerød_Sejlklub
     {
         public Dictionary<int, Medlem> members { get; set; }
 
+        public void GetAllMembers()
+        {
+            foreach (var member in members)
+            {
+                Console.WriteLine($"Navn:{member.Value.Id}\nNavn:{member.Value.Name}\nTlf:{member.Value.Phone}");
+            }
+        }
         public void AddMember(Medlem member)
         {
             members.Add(member.Id, member);
@@ -18,10 +25,18 @@ namespace Hillerød_Sejlklub
             members.Remove(member.Id);
 
         }
-        public void UpdateMember(Medlem member)
+        public void UpdateMember(Medlem updateMember)
         {
-
+            if (members.ContainsKey(updateMember.Id))
+            {
+                members[updateMember.Id] = updateMember;
+            }
+            else
+            {
+                throw new ArgumentException("Medlemmet findes ikke.");
+            }
         }
+        
         public Medlem GetById(int id)
         {
             foreach (var member in members)
