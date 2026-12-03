@@ -12,36 +12,36 @@ namespace Hillerød_Sejlklub
         {
             foreach (var member in members)
             {
-                Console.WriteLine($"Navn:{member.Value.Id}\nNavn:{member.Value.Name}\nTlf:{member.Value.Phone}");
+                Console.WriteLine($"Navn:{member.Value.MemberId}\nNavn:{member.Value.MemberName}\nTlf:{member.Value.Phone}");
             }
         }
         public void AddMember(Medlem member)
         {
-            members.Add(member.Id, member);
+            members.Add(member.MemberId, member);
         }
 
         public void DeleteMember(Medlem member)
         {
-            members.Remove(member.Id);
+            members.Remove(member.MemberId);
 
         }
         public void UpdateMember(Medlem updateMember)
         {
-            if (members.ContainsKey(updateMember.Id))
+            if (members.ContainsKey(updateMember.MemberId))
             {
-                members[updateMember.Id] = updateMember;
+                members[updateMember.MemberId] = updateMember;
             }
             else
             {
                 throw new ArgumentException("Medlemmet findes ikke.");
             }
         }
-        
+
         public Medlem GetById(int id)
         {
             foreach (var member in members)
             {
-                if (member.Value.Id == id)
+                if (member.Value.MemberId == id)
                 {
                     return member.Value;
                 }
@@ -50,6 +50,21 @@ namespace Hillerød_Sejlklub
             throw new ArgumentException("Denne medlem er ikke på listen");
 
 
+        }
+        public void ReportRepair(VedligeholdelsesLogRepository repairLog, int boatId, int memberId, string description,DateTime reportTime,bool isResolved)
+
+
+        {
+            VedligeholdelsesLog report = new VedligeholdelsesLog(
+            
+                boatId,
+                memberId,
+                reportTime,
+                description,
+                isResolved)
+            ;
+            
+            repairLog.AddReport(report);
         }
     }
 }

@@ -5,8 +5,7 @@ using System.Text;
 
     public class Begivenheder
     {
-    public int Id { get; set; }
-    public string Name { get; set; }
+    public string EventName { get; set; }
     public string Description{ get; set; }
     public DateTime StartTime { get; set; }
     public DateTime EndTime { get; set; }
@@ -16,8 +15,8 @@ using System.Text;
 
     public Begivenheder(int id,string name,string description,DateTime startTime,DateTime endTime,string location, string picture)
     {
-        Id = id;
-        Name = name;
+        
+        EventName = name;
         Description = description;
         StartTime = startTime;
         EndTime = endTime;
@@ -26,7 +25,8 @@ using System.Text;
     }   
 
     public override string ToString()
-    {
-        return $"Id: {Id}\nNavn: {Name}\nBeskrivelse: {Description}\nStarttid: {StartTime}\nSluttid: {EndTime}\nLokation:{Location}";
+    { 
+    
+        return $"Id: {Id}\nNavn: {Event Name}\nBeskrivelse: {Description}\nStarttid: {StartTime}\nSluttid: {EndTime}\nLokation:{Location}";
     }
 }
