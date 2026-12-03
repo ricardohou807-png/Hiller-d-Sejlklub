@@ -5,23 +5,23 @@ using System.Text;
 
     public class Medlem
     {
-    public int Id { get; set; }
+    public int MemberId { get; set; }
 
-    public string Name { get; set; }
+    public string MemberName { get; set; }
 
     public string Phone { get; set; }
 
     public Medlem (int id,string name,string phone)
     {
-        Id = id;
-        Name = name;
+        MemberId = id;
+        MemberName = name;
         Phone = phone;
 
     }
 
     public override string ToString()
     {
-        return $"Id: {Id}\nNavn: {Name}\nTlf.: {Phone}";
+        return $"Id: {MemberId}\nNavn: {MemberName}\nTlf.: {Phone}";
     }
     }
 

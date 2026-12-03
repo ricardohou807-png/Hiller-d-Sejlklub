@@ -6,28 +6,28 @@ namespace Hillerød_Sejlklub
 {
     public class BegivenhederRepository
     {
-        public List<Begivenheder> celebrations { get; set; } = new List<Begivenheder>();
+        public List<Begivenheder> Events { get; set; } = new List<Begivenheder>();
 
-        public void AddEvent(Begivenheder celebration)
+        public void AddEvent(Begivenheder Event)
         {
-            celebrations.Add(celebration);
+            Events.Add(Event);
         }
-        public void DeleteEvent(Begivenheder celebration)
+        public void DeleteEvent(Begivenheder Event)
         {
-            celebrations.Remove(celebration);
+            Events.Remove(Event);
         }
 
         public void UpdateEvent(Begivenheder updatedEvent)
         {
-            foreach (Begivenheder celebration in celebrations)
+            foreach (Begivenheder Event in Events)
             {
-                if (celebration.Name == updatedEvent.Name)
+                if (Event.EventName == updatedEvent.EventName)
                 {
-                    celebration.Name = updatedEvent.Name;
-                    celebration.Description = updatedEvent.Description;
-                    celebration.StartTime = updatedEvent.StartTime;
-                    celebration.EndTime = updatedEvent.EndTime;
-                    celebration.Location = updatedEvent.Location;
+                    Event.EventName = updatedEvent.EventName;
+                    Event.Description = updatedEvent.Description;
+                    Event.StartTime = updatedEvent.StartTime;
+                    Event.EndTime = updatedEvent.EndTime;
+                    Event.Location = updatedEvent.Location;
 
                     return;
                 }
@@ -36,14 +36,14 @@ namespace Hillerød_Sejlklub
             throw new ArgumentException("Begivenheden findes ikke.");
         }
 
-        public Begivenheder GetById(int id)
+        public Begivenheder GetById(string name)
         {
-            foreach (var celebration in celebrations)
+            foreach (var Event in Events)
             {
 
-                if (celebration.Id == id)
+                if (Event.EventName == name)
                 {
-                    return celebration;
+                    return Event;
                 }
 
             }

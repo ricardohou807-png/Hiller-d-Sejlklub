@@ -21,9 +21,9 @@ namespace Hillerød_Sejlklub
         {
             foreach (Både boat in boats)
             {
-                if (boat.Id == updatedBoat.Id)
+                if (boat.BoatId == updatedBoat.BoatId)
                 {
-                    boat.Name = updatedBoat.Name;
+                    boat.BoatName = updatedBoat.BoatName;
                     boat.Length = updatedBoat.Length;
                     boat.Type = updatedBoat.Type;
 
@@ -39,7 +39,7 @@ namespace Hillerød_Sejlklub
             foreach (var boat in boats)
             {
             
-                if (boat.Id == id)
+                if (boat.BoatId == id)
                 {
                     return boat;
                 }
