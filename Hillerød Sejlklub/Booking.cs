@@ -28,5 +28,9 @@ public Booking(int id, int medlemId, int bådeId,string havn, DateTime startTime
     StartTime = startTime;
     EndTime = endTime;
 }
+    public override string ToString()
+    {
+        return $"Id: {Id}\nMedlemId: {MedlemId}\nBådeId: {BådeId}\nHavn: {Havn}\nStartTime: {StartTime}\nEndTime: {EndTime}";
+    }   
 }
 

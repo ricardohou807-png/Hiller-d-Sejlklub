@@ -11,4 +11,9 @@ using System.Text;
     {
         Navn = navn;
     }
+
+    public override string ToString()
+    {
+        return $"Navn: {Navn}";
+    }
 }
