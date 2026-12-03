@@ -7,7 +7,7 @@ using System.Text;
     {
     public int Id { get; set; }
     
-    public string Name { get; set; }
+    public string BootName { get; set; }
     
     public string Type { get; set; }
   
@@ -19,10 +19,10 @@ using System.Text;
   
 
 
-    public Både(int id,string type,string model,double length,int byggeÅr,string name)
+    public Både(int id,string type,string model,double length,int byggeÅr,string bootname)
     {
         Id = id;
-        Name = name;
+        BootName = bootname;
         Type = type;
         Model = model;
         Length = length;
@@ -32,7 +32,7 @@ using System.Text;
 
     public override string ToString()
     {
-        return $"Navn: {Name}\nId: {Id}\nType: {Type}\nModel: {Model}\nLængde: {Length}\nByggeår: {ByggeÅr}\n";
+        return $"Navn: {BootName}\nId: {Id}\nType: {Type}\nModel: {Model}\nLængde: {Length}\nByggeår: {ByggeÅr}\n";
     }
     }
     
