@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Hillerød_Sejlklub
+{
+    public class BådeRepositoryList
+    {
+        public List<Både> boats { get; set; } = new List<Både>();
+
+        public void AddBoat(Både boat)
+        {
+            boats.Add(boat);
+        }
+        public void DeleteBoat(Både boat)
+        {
+            boats.Remove(boat);
+        }
+ 
+            public void UpdateBoat(Både updatedBoat)
+        {
+            foreach (Både boat in boats)
+            {
+                if (boat.Id == updatedBoat.Id)
+                {
+                    boat.Name = updatedBoat.Name;
+                    boat.Length = updatedBoat.Length;
+                    boat.Type = updatedBoat.Type;
+
+                    return;
+                }
+            }
+
+            throw new ArgumentException("Båden findes ikke.");
+        }
+        
+        public Både GetById(int id)
+        {
+            foreach (var boat in boats)
+            {
+            
+                if (boat.Id == id)
+                {
+                    return boat;
+                }
+
+            }
+            throw new ArgumentException("Denne båd er ikke på listen");
+
+
+        }
+    }
+
+}
+

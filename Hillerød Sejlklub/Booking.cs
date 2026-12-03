@@ -25,28 +25,12 @@ public Booking(int bookingid, int medlemId, int bådeId,string havn, string star
     MedlemId = medlemId;
     BådeId = bådeId;
     Havn = havn;
-    StartTime = DateTime.ParseExact(startTime, "dd-MM-yyyy HH:mm", null);
-    EndTime = DateTime.ParseExact(endTime, "dd-MM-yyyy HH:mm", null);
-
-    }
-//    public override string ToString()
-//    {
-//        return $"MedlemId: {MedlemId}\nBådeId: {BådeId}\nHavn: {Havn}\nStartTime: {StartTime}\nEndTime: {EndTime}";
-//    }   
-
-    //Metode til at finde både som er ude at sejlepå nuværende tidspunkt
-
-    public void Getactiveboat(string BootName) 
+    StartTime = startTime;
+    EndTime = endTime;
+}
+    public override string ToString()
     {
-        if(StartTime <= DateTime.Now && EndTime != null)
-        {  
-            Console.WriteLine($"{BootName} sejler");
-            Console.ReadLine();
-        }
-    else
-        {
-            Console.WriteLine("?");
-        }
-    }
+        return $"Id: {Id}\nMedlemId: {MedlemId}\nBådeId: {BådeId}\nHavn: {Havn}\nStartTime: {StartTime}\nEndTime: {EndTime}";
+    }   
 }
 
