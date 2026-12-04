@@ -4,13 +4,27 @@ using System.Text;
 
 namespace Hillerød_Sejlklub
 {
-    public class BegivenhederRepository
+    public class BegivenhederRepository : IBegivenhederRepository
     {
         public List<Begivenheder> Events { get; set; } = new List<Begivenheder>();
 
-        public void AddEvent(Begivenheder Event)
+       public void AddEvent(Begivenheder eventItem)
         {
-            Events.Add(Event);
+           Events.Add(eventItem);
+
+        }
+
+        public void RegisterMemberToEvent(int memberId,string eventName, IMedlemRepository memberRepository)
+        {
+            Medlem member = memberRepository.GetById(memberId);
+            Begivenheder eventToRegister = GetByName(eventName);
+            eventToRegister.Participants.Add(member);
+        }
+
+        public List<Medlem> GetParticipants(string eventId)
+        {
+            Begivenheder begivenhed = GetByName(eventId);
+            return begivenhed.Participants;
         }
         public void DeleteEvent(Begivenheder Event)
         {
@@ -36,7 +50,7 @@ namespace Hillerød_Sejlklub
             throw new ArgumentException("Begivenheden findes ikke.");
         }
 
-        public Begivenheder GetById(string name)
+        public Begivenheder GetByName(string name)
         {
             foreach (var Event in Events)
             {
@@ -50,6 +64,11 @@ namespace Hillerød_Sejlklub
             throw new ArgumentException("Denne begivenhed er ikke på listen");
 
 
+        }
+
+        Begivenheder IBegivenhederRepository.GetById(int id)
+        {
+            throw new NotImplementedException();
         }
     }
 

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Hillerød_Sejlklub
 {
-    public class IBookingRepository
+    public interface IBookingRepository
     {
     }
 }

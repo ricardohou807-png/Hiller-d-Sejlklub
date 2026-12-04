@@ -4,9 +4,9 @@ using System.Text;
 
 namespace Hillerød_Sejlklub
 {
-    public class MedlemRepositoryDict
+    public class MedlemRepositoryDict : IMedlemRepository
     {
-        public Dictionary<int, Medlem> members { get; set; }
+        public Dictionary<int, Medlem> members { get; set; } = new Dictionary<int, Medlem>();
 
         public void GetAllMembers()
         {

@@ -9,11 +9,11 @@ using System.Text;
     public string Description{ get; set; }
     public DateTime StartTime { get; set; }
     public DateTime EndTime { get; set; }
-    public string Location { get; set; }        
+    public string Location { get; set; }    
+    
+   public  List<Medlem> Participants { get; set; }
 
-   // public string Picture { get; set; }
-
-    public Begivenheder(int id,string name,string description,DateTime startTime,DateTime endTime,string location)
+    public Begivenheder(string name,string description,DateTime startTime,DateTime endTime,string location)
     {
         
         EventName = name;
@@ -21,12 +21,13 @@ using System.Text;
         StartTime = startTime;
         EndTime = endTime;
         Location = location;
-        
-    }   
+        Participants = new List<Medlem>();
 
-    public override string ToString()
+    }
+    
+  public override string ToString()
     { 
     
-        return $"Navn: {EventName}\nBeskrivelse: {Description}\nStarttid: {StartTime}\nSluttid: {EndTime}\nLokation:{Location}";
+        return $"Navn: {EventName}\nBeskrivelse: {Description}\nStarttid: {StartTime}\nSluttid: {EndTime}\nLokation:{Location}\nDeltagere: {string.Join(", ", Participants.Select(p => p.MemberName))}";
     }
 }

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Hillerød_Sejlklub
 {
-    public class BådeRepositoryList
+    public class BådeRepositoryList : IBådeRepository
     {
         public List<Både> boats { get; set; } = new List<Både>();
 
