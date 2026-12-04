@@ -19,7 +19,7 @@ using System.Text;
   
 
 
-    public Både(int id,string type,string model,double length,int byggeÅr,string name)
+    public Både(int id,string type,string model,double length,int byggeÅr,string bootname)
     {
         BoatId = id;
         BoatName = name;

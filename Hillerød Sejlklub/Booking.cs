@@ -7,30 +7,45 @@ using System.Text;
   public class Booking
 
 {
- public int Id { get; set; }
+ public int BookingId { get; set; }
 
 public int MedlemId { get; set; }
 
 public int BådeId { get; set; }
 
 public string Havn { get; set; }
-public DateTime StartTime { get; set; }
+public DateTime BookingStartTime { get; set; }
 
-public DateTime EndTime { get; set; }
+public DateTime? BookingEndTime { get; set; }
 
     
-public Booking(int id, int medlemId, int bådeId,string havn, DateTime startTime, DateTime endTime)
+public Booking(int bookingid, int medlemId, int bådeId,string havn, string bookingstartTime, string bookingendTime)
 {
-    Id = id;
+    BookingId = bookingid;
     MedlemId = medlemId;
     BådeId = bådeId;
     Havn = havn;
-    StartTime = startTime;
-    EndTime = endTime;
-}
-    public string ToString()
-    {
-        return $"Id: {Id}\nMedlemId: {MedlemId}\nBådeId: {BådeId}\nHavn: {Havn}\nStartTime: {StartTime}\nEndTime: {EndTime}";
-    }   
-}
+    BookingStartTime = DateTime.ParseExact(bookingstartTime, "dd-MM-yyyy HH:mm", null);
+    BookingEndTime = DateTime.ParseExact(bookingendTime, "dd-MM-yyyy HH:mm", null);
 
+    }
+//    public override string ToString()
+//    {
+//        return $"MedlemId: {MedlemId}\nBådeId: {BådeId}\nHavn: {Havn}\nStartTime: {StartTime}\nEndTime: {EndTime}";
+//    }   
+
+    //Metode til at finde både som er ude at sejlepå nuværende tidspunkt
+
+    public void Getactiveboat(string BootName)
+{
+    if (BookingStartTime <= DateTime.Now && BookingEndTime != null)
+    {
+        Console.WriteLine($"{BootName} sejler og forventes hjemme {BookingEndTime}");
+        Console.ReadLine();
+    }
+    else
+    {
+        Console.WriteLine("Er hjemme");
+    }
+}
+}
