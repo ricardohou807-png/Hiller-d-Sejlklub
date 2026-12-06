@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Hillerød_Sejlklub;
 
 
     public class Både
@@ -16,8 +17,8 @@ using System.Text;
     public double Length { get; set; }
 
     public int ByggeÅr { get; set; }
-  
 
+    public List<VedligeholdelsesLog> reports = new List<VedligeholdelsesLog>();
 
     public Både(int id,string boatName,string type,string model,double length,int byggeÅr)
     {
@@ -27,7 +28,7 @@ using System.Text;
         Model = model;
         Length = length;
         ByggeÅr = byggeÅr;
-       
+        reports = new List<VedligeholdelsesLog>();
     }
 
     public override string ToString()

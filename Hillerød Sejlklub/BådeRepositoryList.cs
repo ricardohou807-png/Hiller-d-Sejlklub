@@ -8,6 +8,7 @@ namespace Hillerød_Sejlklub
     {
         public List<Både> boats { get; set; } = new List<Både>();
 
+      
         public void AddBoat(Både boat)
         {
             boats.Add(boat);
@@ -48,6 +49,12 @@ namespace Hillerød_Sejlklub
             throw new ArgumentException("Denne båd er ikke på listen");
 
 
+        }
+        public void AddMaintenanceLog(int boatId, VedligeholdelsesLog log)
+        {
+            Både boat = GetById(boatId);
+
+            boat.reports.Add(log);
         }
     }
 
