@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Hillerød_Sejlklub
 {
-    internal class Blog
+    public class Blog
     {
        // public
     }

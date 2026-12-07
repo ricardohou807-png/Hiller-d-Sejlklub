@@ -7,23 +7,39 @@ namespace Hillerød_Sejlklub
     public class VedligeholdelsesLog
     {
         public int BoatID { get; set; }
+
+        public int MemberID { get; set; }   
         public DateTime ReportDate { get; set; }
         public string Description { get; set; }
         public bool IsResolved { get; set; }
-
-        public VedligeholdelsesLog(int boatId, int memberId, DateTime dateTime, string beskrivelse, bool isResolved)
+        public LogType Type { get; set; }
+        public VedligeholdelsesLog(int boatId, int memberId, DateTime dateTime, string beskrivelse, bool isResolved, LogType type)
         {
             BoatID = boatId;
+            MemberID = memberId;
             ReportDate = dateTime;
             Description = beskrivelse;
             IsResolved = isResolved;
+            Type = type;
         }
 
 
         public override string ToString()
         {
-            return $"Båd ID: {BoatID}\nDato: {ReportDate}\nBeskrivelse: {Description}\nEr løst?: {IsResolved}";
+            return $"Båd ID: {BoatID}\nDato: {ReportDate}\nBeskrivelse: {Description}\nEr løst?: {IsResolved}\nType: {Type}";
         }
-      }
-}
+
+
+
+        public enum LogType
+
+        {
+            Vedligeholdelse,
+            Reparation,
+
+        }
+            
+        }
+    }
+
 

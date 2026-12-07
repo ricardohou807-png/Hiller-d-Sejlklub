@@ -51,22 +51,9 @@ namespace Hillerød_Sejlklub
 
 
         }
-        public void ReportRepair(VedligeholdelsesLogRepository repairLog, int boatId, int memberId, string description,DateTime reportTime,bool isResolved)
-
-
-        {
-            VedligeholdelsesLog report = new VedligeholdelsesLog(
-            
-                boatId,
-                memberId,
-                reportTime,
-                description,
-                isResolved)
-            ;
-            
-            repairLog.AddReport(report);
+        
         }
     }
-}
+
     
 
