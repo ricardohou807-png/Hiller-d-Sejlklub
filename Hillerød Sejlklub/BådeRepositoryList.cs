@@ -8,7 +8,11 @@ namespace Hillerød_Sejlklub
     {
         public List<Både> boats { get; set; } = new List<Både>();
 
-      
+        public List<Både> GetAllBoats()
+        {
+            return boats;
+        }
+
         public void AddBoat(Både boat)
         {
             boats.Add(boat);
