@@ -1,11 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace Hillerød_Sejlklub
 {
     public class Blog
     {
-       // public
+        public int BlogID { get; set; }
+        public string Blognavn { get; set; }
+        public string Content { get; set; }
+        public string ImagePath { get; set; }
+
+
+
+        public Blog(string blognavn, string content, string imagePath)
+    {
+    Blognavn = blognavn;
+    Content = content; 
+    ImagePath = imagePath;    
     }
+
+}
+
+
+
 }
