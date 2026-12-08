@@ -11,7 +11,7 @@ using System.Text;
     public DateTime EndTime { get; set; }
     public string Location { get; set; }
 
-    public List<Medlem> Participants { get; set; } = new List<Medlem>();
+    public List<Medlem> Participants { get; set; } 
 
     public Begivenheder(string name,string description,DateTime startTime,DateTime endTime,string location)
     {
