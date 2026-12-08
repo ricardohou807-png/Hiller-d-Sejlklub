@@ -32,13 +32,10 @@ namespace Hillerød_Sejlklub
             }
         }
 
-       
-    
-
-        public string addbooking(Booking booking)
-        {
-        return "Tilføjet booking";
-        }
+    public string addbooking(Booking booking)
+    {
+    return "Tilføjet booking";
+    }
 
 
     public string deactivebooking()
@@ -57,5 +54,10 @@ namespace Hillerød_Sejlklub
 
     public string getbyID()
     {
+        Console.WriteLine("Indtast bookingnummer > 8000");
+        int soeg = int.Parse(Console.ReadLine());
+
+        return "Søgning af booking";
     }
+  }
 }
