@@ -14,10 +14,15 @@ namespace Hillerød_Sejlklub
 
         public Begivenheder GetById(int id);
 
+        public Begivenheder GetByName(string name);
+
         public void RegisterMemberToEvent(int memberId, string eventName, IMedlemRepository memberRepository);
 
         public List<Medlem> GetParticipants(string eventId);
-    
+
+        
+
+
 
     }
 

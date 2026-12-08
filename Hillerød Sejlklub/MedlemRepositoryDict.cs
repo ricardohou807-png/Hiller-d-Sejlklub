@@ -8,12 +8,9 @@ namespace Hillerød_Sejlklub
     {
         public Dictionary<int, Medlem> members { get; set; } = new Dictionary<int, Medlem>();
 
-        public void GetAllMembers()
+        public Dictionary<int, Medlem> GetAllMembers()
         {
-            foreach (var member in members)
-            {
-                Console.WriteLine($"Navn:{member.Value.MemberId}\nNavn:{member.Value.MemberName}\nTlf:{member.Value.Phone}");
-            }
+            return members;
         }
         public void AddMember(Medlem member)
         {

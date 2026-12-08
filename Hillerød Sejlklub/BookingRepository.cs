@@ -57,13 +57,5 @@ namespace Hillerød_Sejlklub
 
     public string getbyID()
     {
-        // Motor
-        Console.WriteLine("Indtast bookingnummer > 8000");
-        int soeg = int.Parse(Console.ReadLine());
-
-        return "Søgning af booking";
-
-    }
-
     }
 }

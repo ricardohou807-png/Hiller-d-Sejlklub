@@ -6,7 +6,7 @@ namespace Hillerød_Sejlklub
 {
     public interface IMedlemRepository
     {
-        public void GetAllMembers();
+        public Dictionary<int, Medlem> GetAllMembers();
         public void AddMember(Medlem member);
         public void DeleteMember(Medlem member);
         public void UpdateMember(Medlem member);

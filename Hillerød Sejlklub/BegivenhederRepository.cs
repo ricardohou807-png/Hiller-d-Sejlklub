@@ -8,7 +8,11 @@ namespace Hillerød_Sejlklub
     {
         public List<Begivenheder> Events { get; set; } = new List<Begivenheder>();
 
-       public void AddEvent(Begivenheder eventItem)
+        public List<Begivenheder> GetAllEvents()
+        {
+            return Events;
+        }
+        public void AddEvent(Begivenheder eventItem)
         {
            Events.Add(eventItem);
 

@@ -18,13 +18,19 @@ namespace Hillerød_Sejlklub
         //Metabeskrivelse - strutured data
 
         public Blog(string blognavn, string content, string imagePath)
-    {
-    Blognavn = blognavn;
-    Content = content; 
-    ImagePath = imagePath;    
+        {
+            Blognavn = blognavn;
+            Content = content;
+            ImagePath = imagePath;
+        }
+
+
+        public override string ToString()
+        {
+            return $"Blognavn: {Blognavn}\nContent: {Content}\nImagePath: {ImagePath}";
+        }
     }
 
-}
 
 
 
