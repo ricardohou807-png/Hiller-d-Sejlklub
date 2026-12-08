@@ -1,15 +1,12 @@
 ﻿
-
-
-
 //<<<<<<< HEAD
 using Hillerød_Sejlklub;
 
-
-//Booking booking1 = new Booking(80001, 1001, 101, "København", "07-12-2026 13:50", "07-12-2026 19:00", true);
-//Booking booking2 = new Booking(80002, 1001, 101, "København", "07-12-2026 10:50", "07-12-2026 19:00", true);
-//Booking booking3 = new Booking(80003, 1001, 101, "København", "07-12-2026 10:50", "07-12-2026 19:00", false);
-//>>>>>>> 10937128053bf3f0c7d52378e053252eac0df16c
+Booking booking1 = new Booking(80001, 1001, 101, "København", "07-12-2026 13:50", "07-12-2026 19:00", true, BookingType.Booking);
+Booking booking2 = new Booking(80002, 1001, 101, "København", "07-12-2026 10:50", "07-12-2026 19:00", true, BookingType.Booking);
+Booking booking3 = new Booking(80003, 1001, 101, "København", "07-12-2026 10:50", "07-12-2026 19:00", false, BookingType.Booking);
+Booking booking4 = new Booking(80004, 1001, 101, "København", "07-12-2026 10:50", "07-01-2027 19:00", true, BookingType.Vedligeholdelse);
+Booking booking5 = new Booking(80005, 1001, 101, "København", "07-12-2026 10:50", "07-12-2026 19:00", true, BookingType.Reparation);
 
 //booking1.Getactiveboat("Havfruen");
 //booking1.Getactiveboat("Havdamen");

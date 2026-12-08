@@ -12,7 +12,10 @@ namespace Hillerød_Sejlklub
         public string Content { get; set; }
         public string ImagePath { get; set; }
 
-
+        //Kategori
+        //H1
+        //Metatekst
+        //Metabeskrivelse - strutured data
 
         public Blog(string blognavn, string content, string imagePath)
     {
