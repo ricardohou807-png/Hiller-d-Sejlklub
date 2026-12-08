@@ -19,16 +19,19 @@ using Hillerød_Sejlklub;
 //=======
 
 //>>>>>>> 10937128053bf3f0c7d52378e053252eac0df16c
+Blog blog1 = new Blog("Sommerfest", "Vi holder sommerfest den 15. juni kl. 18:00. Kom og vær med til en aften fyldt med sjov og hygge!", "sommerfest.jpg");
 
-
-//IMedlemRepository medlemRepository = new MedlemRepositoryDict();
-//medlemRepository.AddMember(new Medlem(1001, "Jens Jensen", "23456272"));
-//medlemRepository.AddMember(new Medlem(1002,"Torben Sørensen", "23456272"));
+IMedlemRepository medlemRepository = new MedlemRepositoryDict();
+medlemRepository.AddMember(new Medlem(1001, "Jens Jensen", "23456272"));
+medlemRepository.AddMember(new Medlem(1002,"Torben Sørensen", "23456272"));
 
 
 IBådeRepository bådRepository = new BådeRepositoryList();
 bådRepository.AddBoat(new Både(101, "Havfruen", "5.5", "Motorbåd",2.00,2025));
 bådRepository.AddBoat(new Både(102, "Havdamen", "6.0", "Sejlbåd",1.50,2025));
 
-SejlklubMenuUI menuUI = new SejlklubMenuUI(new BookingService());
+IBegivenhederRepository begivenhederRepository = new BegivenhederRepository();
+begivenhederRepository.AddEvent(new Begivenheder("Sommerfest", "Vi fejrer Sankt Hans", new DateTime(2026, 6, 15, 18, 00, 00), new DateTime(2026, 6, 15, 22, 00, 00), "Hillerød Sejlklub"));
+begivenhederRepository.AddEvent(new Begivenheder("Påskefrokost","Vi hygger os", new DateTime(2026, 4, 5, 13, 00, 00), new DateTime(2026, 4, 5, 18, 00, 00), "Hillerød Sejlklub"));
+SejlklubMenuUI menuUI = new SejlklubMenuUI(new BookingService(), bådRepository, begivenhederRepository,medlemRepository);
 menuUI.RunUI();

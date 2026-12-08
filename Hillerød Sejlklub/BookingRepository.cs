@@ -6,5 +6,6 @@ namespace Hillerød_Sejlklub
 {
     public class BookingRepository
     {
+
     }
 }
