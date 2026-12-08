@@ -11,18 +11,28 @@ using System.Text;
 
     public string Phone { get; set; }
 
-    public Medlem (int id,string name,string phone)
+    public MemberType Type { get; set; }
+
+    public Medlem (int id,string name,string phone, MemberType memberType)
     {
         MemberId = id;
         MemberName = name;
         Phone = phone;
+        Type = memberType;
 
     }
 
     public override string ToString()
     {
-        return $"Id: {MemberId}\nNavn: {MemberName}\nTlf.: {Phone}";
+        return $"Id: {MemberId}\nNavn: {MemberName}\nTlf.: {Phone}\nType: {Type}";
     }
+    public enum MemberType
+    {
+        Admin,
+        Bestyrelse,
+        Medlem
+    }
+
     }
 
 

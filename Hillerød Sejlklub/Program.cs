@@ -22,8 +22,10 @@ using Hillerød_Sejlklub;
 Blog blog1 = new Blog("Sommerfest", "Vi holder sommerfest den 15. juni kl. 18:00. Kom og vær med til en aften fyldt med sjov og hygge!", "sommerfest.jpg");
 
 IMedlemRepository medlemRepository = new MedlemRepositoryDict();
-medlemRepository.AddMember(new Medlem(1001, "Jens Jensen", "23456272"));
-medlemRepository.AddMember(new Medlem(1002,"Torben Sørensen", "23456272"));
+medlemRepository.AddMember(new Medlem(1001, "Jens Jensen", "23456272", Medlem.MemberType.Admin));
+medlemRepository.AddMember(new Medlem(1002,"Torben Sørensen", "23456272", Medlem.MemberType.Bestyrelse));
+medlemRepository.AddMember(new Medlem(1003, "Stine Hansen", "23563482", Medlem.MemberType.Medlem));
+
 
 
 IBådeRepository bådRepository = new BådeRepositoryList();
