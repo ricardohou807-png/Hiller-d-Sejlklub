@@ -20,9 +20,9 @@ Blog blog1 = new Blog("Sommerfest", "Vi holder sommerfest den 15. juni kl. 18:00
 
 IMedlemRepository medlemRepository = new MedlemRepositoryDict();
 medlemRepository.AddMember(new Medlem(1001, "Jens Jensen", "23456272", Medlem.MemberType.Admin));
-medlemRepository.AddMember(new Medlem(1002,"Torben Sørensen", "23456272", Medlem.MemberType.Bestyrelse));
-medlemRepository.AddMember(new Medlem(1003, "Stine Hansen", "23563482", Medlem.MemberType.Medlem));
-medlemRepository.AddMember(new Medlem(9999, "Vedligehold og rep", "35634821", Medlem.MemberType.Medlem));
+medlemRepository.AddMember(new Medlem(1002,"Stine Hansen", "23456272", Medlem.MemberType.Bestyrelse));
+medlemRepository.AddMember(new Medlem(1003, "Torben Sørensen", "23563482", Medlem.MemberType.Medlem));
+medlemRepository.AddMember(new Medlem(1004, "Lars Kjærgaard", "35634821", Medlem.MemberType.Medlem));
 
 
 

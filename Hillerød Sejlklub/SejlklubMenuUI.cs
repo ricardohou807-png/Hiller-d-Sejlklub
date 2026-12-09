@@ -18,7 +18,7 @@ namespace Hillerød_Sejlklub
         private IMedlemRepository _memberRepository;
 
         private Medlem loggedInMedlem;
-        public SejlklubMenuUI(BookingService bookingService,IBådeRepository bådRepository, IBegivenhederRepository eventRepository, IMedlemRepository memberRepository)
+        public SejlklubMenuUI(BookingService bookingService, IBådeRepository bådRepository, IBegivenhederRepository eventRepository, IMedlemRepository memberRepository)
         {
             _bookingService = bookingService;
             _bådeRepository = bådRepository;
@@ -42,7 +42,7 @@ namespace Hillerød_Sejlklub
                 if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                 {
                     Console.ForegroundColor = ConsoleColor.Blue;
-                    Console.WriteLine($"Velkommen {loggedInMedlem.MemberName}!Dejligt at du er her!!");
+                    Console.WriteLine($"Velkommen administrator {loggedInMedlem.MemberName}!Dejligt at du er her!!");
                     Console.ResetColor();
                     Console.WriteLine();
                     MainMenu();
@@ -79,99 +79,146 @@ namespace Hillerød_Sejlklub
 
         public void MainMenu()
         {
-
-            Forening forening = new Forening("Hillerød Sejlklub", "Hillerød", "info@eksempel.dk", "www.eksempel.dk");
-            Console.WriteLine($"Velkommen til {forening.Foreningsnavn}!!!!");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("        |    |    |");
-            Console.WriteLine("       )_)  )_)  )_)");
-            Console.WriteLine("      )___))___))___)");
-            Console.WriteLine("     )____)____)_____)");
-            Console.WriteLine("   _____|____|____|_____");
-            Console.WriteLine("   \\                   /");
-            Console.WriteLine(" ~~~~~~~~~~~~~~~~~~~~~~~");
-            Console.ResetColor();
-            Console.WriteLine("Vælg en mulighed:");
-            Console.WriteLine("1.Se alle medlemmer");
-            Console.WriteLine("2.Se alle bådene");
-            // if isbestyr || isadmin
-            Console.WriteLine("3.Begivenheder");
-            //if isadmin
-            Console.WriteLine("4.Blogs");
-            if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+            while (true)
             {
-                Console.WriteLine("5.Oprette medlem");
-                Console.WriteLine("6.Vis alle medlemmer");
-                Console.WriteLine("7.Opdater medlem");
-                Console.WriteLine("8.Slette medlem");
-                Console.WriteLine("9.Oprette en booking");
-                Console.WriteLine("10.Vis alle bookinger");
-                Console.WriteLine("11.Opdatere booking");
-                Console.WriteLine("12.Slette booking");
 
-
-
-
-                int choice = Convert.ToInt32(Console.ReadLine());
-
-
-                switch (choice)
+                Forening forening = new Forening("Hillerød Sejlklub", "Hillerød", "info@eksempel.dk", "www.eksempel.dk");
+                Console.WriteLine($"Velkommen til {forening.Foreningsnavn}!!!!");
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("        |    |    |");
+                Console.WriteLine("       )_)  )_)  )_)");
+                Console.WriteLine("      )___))___))___)");
+                Console.WriteLine("     )____)____)_____)");
+                Console.WriteLine("   _____|____|____|_____");
+                Console.WriteLine("   \\                   /");
+                Console.WriteLine(" ~~~~~~~~~~~~~~~~~~~~~~~");
+                Console.ResetColor();
+                Console.WriteLine("Vælg en mulighed:");
+                if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                 {
-                    case 1:
-                        Console.WriteLine("Her er vores medlemmer:");
-                        GetAllMembers();
-                        break;
-
-
-
-                    case 2:
-                        Console.WriteLine("Her er alle bådene:");
-                        GetAllBoats();
-                        break;
-
-                    case 3:
-
-                        Console.WriteLine("Vores begivenheder er:");
-                        GetAllEvents();
-                        Console.WriteLine("Vil du tilmelde dig til en begivenhed? (ja/nej)");
-                        string answer = Console.ReadLine();
-                        if (answer == "ja")
-                        {
-                            Console.WriteLine("Indtast dit medlemsnummer:");
-                            int memberId = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("Indtast navnet på begivenheden, du vil tilmelde dig:");
-                            string eventName = Console.ReadLine();
-                            _eventRepository.RegisterMemberToEvent(memberId, eventName, _memberRepository);
-                            Console.WriteLine("Tillykke!!, du er tilmeldt!!");
-                            Begivenheder begivenhed = _eventRepository.GetByName(eventName);
-
-                            foreach (Medlem medlem in begivenhed.Participants)
-                            {
-                                Console.WriteLine($"Deltager for {eventName} er: {medlem.MemberName}");
-
-                            }
-
-                        }
-
-                        break;
+                    ShowAdminMenu();
                 }
+                else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
+                {
+                    ShowBestyrelseMenu();
+                }
+                else
+                {
+                    ShowMemberMenu();
+
+                }
+
+                    int choice = Convert.ToInt32(Console.ReadLine());
+
+
+                    switch (choice)
+                    {
+                        case 1:
+                            Console.WriteLine("Her kan du booke en båd:");
+                            GetAllMembers();
+                            break;
+
+
+
+                        case 2:
+                            Console.WriteLine("Her er alle bådene:");
+                            GetAllBoats();
+                            break;
+
+                        case 3:
+
+                            Console.WriteLine("Vores begivenheder er:");
+                            GetAllEvents();
+                            Console.WriteLine("Vil du tilmelde dig til en begivenhed? (ja/nej)");
+                            string answer = Console.ReadLine();
+                            if (answer == "ja")
+                            {
+                                Console.WriteLine("Indtast dit medlemsnummer:");
+                                int memberId = Convert.ToInt32(Console.ReadLine());
+                                Console.WriteLine("Indtast navnet på begivenheden, du vil tilmelde dig:");
+                                string eventName = Console.ReadLine();
+                                _eventRepository.RegisterMemberToEvent(memberId, eventName, _memberRepository);
+                                Console.ForegroundColor = ConsoleColor.Yellow;
+                                Console.WriteLine("Tillykke!!, du er tilmeldt!!");
+                                Console.ResetColor();
+                                Begivenheder begivenhed = _eventRepository.GetByName(eventName);
+
+                                foreach (Medlem medlem in begivenhed.Participants)
+                                {
+                                    Console.WriteLine($"Deltager for {eventName} er: {medlem.MemberName}");
+                                    Console.WriteLine();
+                                    Thread.Sleep(2000);
+                                }
+                            }
+                            break;
+
+
+
+
+
+                        case 6:
+
+                                    if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                                    {
+                                        Console.WriteLine("Her er vores medlemmer:");
+                                        GetAllMembers();
+                                        RunUI();
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Du er logget ud.");
+                                        RunUI();
+                                    }
+                                
+                                break;
+                            
+                    }
+                }
+
+
             }
-
-        }               
-                
-            
         
-
-                       
-                            //  case 3: Console.WriteLine("Vores begivenheder er:");
-                        //        _bookingService.GetAllEvents();
-                        //      break;
+    
 
 
-                
-            
-         
-            public void GetAllMembers() 
+        public void ShowMemberMenu()
+        {
+            Console.WriteLine("1.Book en båd");
+            Console.WriteLine("2.Se alle bådene");
+            Console.WriteLine("3.Begivenheder");
+            Console.WriteLine("4.Blogs");
+            Console.WriteLine("5.Log ud");
+        }
+
+        public void ShowBestyrelseMenu()
+        {
+            Console.WriteLine("1.Book en båd");
+            Console.WriteLine("2.Se alle bådene");
+            Console.WriteLine("3.Begivenheder");
+            Console.WriteLine("4.Blogs");
+            Console.WriteLine("5.Opret blog");
+            Console.WriteLine("6.Log ud");
+        }
+
+        public void ShowAdminMenu()
+        {
+            Console.WriteLine("1.Book en båd");
+            Console.WriteLine("2.Se alle bådene");
+            Console.WriteLine("3.Begivenheder");
+            Console.WriteLine("4.Blogs");
+            Console.WriteLine("5.Opret medlem");
+            Console.WriteLine("6.Vis alle medlemmer");
+            Console.WriteLine("7.Opdater medlem");
+            Console.WriteLine("8.Slet medlem");
+            Console.WriteLine("9.Opret booking");
+            Console.WriteLine("10.Vis alle bookinger");
+            Console.WriteLine("11.Opdater booking");
+            Console.WriteLine("12.Slet booking");
+            Console.WriteLine("13.Log ud");
+        }
+
+
+       public void GetAllMembers() 
          {
 
            
