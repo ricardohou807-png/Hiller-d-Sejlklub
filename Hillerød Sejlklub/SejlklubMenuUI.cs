@@ -319,13 +319,13 @@ namespace Hillerød_Sejlklub
                             Console.WriteLine("\nTryk på en tast for at fortsætte...");
                             Console.ReadKey();
 
-                        } 
-                
+                        }
+
                         break;
 
                     case 10:
 
-                        if(loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
                             Console.WriteLine("Her kan du opdatere en båd\nIndtast bådens ID: ");
                             int boatId = Convert.ToInt32(Console.ReadLine());
@@ -335,7 +335,7 @@ namespace Hillerød_Sejlklub
 
                             switch (updateChoice)
                             {
-                                
+
                                 case 1:
                                     Console.WriteLine("Indtast det nye ID:");
                                     int newId = Convert.ToInt32(Console.ReadLine());
@@ -408,21 +408,129 @@ namespace Hillerød_Sejlklub
                             Console.WriteLine("Båden er slettet");
                             Console.WriteLine("\nTryk en tast for at fortsætte...");
                             Console.ReadKey();
-                          }
+                        }
                         break;
+
                     case 13:
+
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+
+                            Console.WriteLine("Her kan du oprette en ny begivenhed.\nIndtast begivenhedsnavn:");
+                            string eventName = Console.ReadLine();
+
+                            Console.WriteLine("Indtast beskrivelsen ");
+                            string description = Console.ReadLine();
+
+                            Console.WriteLine("Indtast starttidspunkt: dd-MM-yyyy HH:mm");
+                            DateTime startTime = Convert.ToDateTime(Console.ReadLine());
+
+
+                            Console.WriteLine("Indtast sluttidspunkt: dd-MM-yyyy HH:mm");
+                            DateTime endTime = Convert.ToDateTime(Console.ReadLine());
+
+                            Console.WriteLine("Indtast stedet: ");
+                            string location = Console.ReadLine();
+
+                            Begivenheder Event = new Begivenheder(eventName, description, startTime, endTime, location);
+
+                            _eventRepository.AddEvent(Event);
+                            Console.WriteLine("Begivenheden er oprettet.");
+                            Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                            Console.ReadKey();
+
+                        }
+                        break;
+
+                    case 14:
+                        if(loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her kan du opdatere en begivenhed.\nIndtast begivenhedsnavn: ");
+                            string eventName = Console.ReadLine();
+                            Begivenheder eventToUpdate = _eventRepository.GetByName(eventName);
+                            Console.WriteLine("Hvad vil du gerne opdatere: (1) Begivenhedsnavn, (2) Beskrivelsen, (3) Starttidspunkt, (4) Sluttidspunkt, (5) Sted");
+                            int updateChoice = Convert.ToInt32(Console.ReadLine());
+
+                            switch (updateChoice)
+                            {
+                                case 1:
+                                    Console.WriteLine("Indtast det nye navn:");
+                                    string newName = Console.ReadLine();
+                                    eventToUpdate.EventName = newName;
+                                    _eventRepository.UpdateEvent(eventToUpdate);
+                                    Console.WriteLine("Begivenheden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+                                case 2:
+                                    Console.WriteLine("Indtast den nye beskrivelse:");
+                                    string newDescription = Console.ReadLine();
+                                    eventToUpdate.Description = newDescription;
+                                    _eventRepository.UpdateEvent(eventToUpdate);
+                                    Console.WriteLine("Begivenheden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+                                case 3:
+                                    Console.WriteLine("Indtast det nye starttidspunkt:");
+                                    DateTime newStart = Convert.ToDateTime(Console.ReadLine());
+                                    eventToUpdate.StartTime = newStart;
+                                    _eventRepository.UpdateEvent(eventToUpdate);
+                                    Console.WriteLine("Begivenheden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+                                case 4:
+                                    Console.WriteLine("Indtast det nye sluttidspunkt:");
+                                    DateTime newEnd = Convert.ToDateTime(Console.ReadLine());
+                                    eventToUpdate.EndTime = newEnd;
+                                    _eventRepository.UpdateEvent(eventToUpdate);
+                                    Console.WriteLine("Begivenheden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+                                case 5:
+                                    Console.WriteLine("Indtast det nye sted:");
+                                    string newLocation = Console.ReadLine();
+                                    eventToUpdate.Location = newLocation;
+                                    _eventRepository.UpdateEvent(eventToUpdate);
+                                    Console.WriteLine("Begivenheden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+
+                                 }
+                           }
+                        break;
+
+                    case 15:
+                        
+                                if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                                {
+                                    Console.WriteLine("Her kan du slette en begivenhed.\nIndtast begivenhedensnavn: ");
+                                    string eventName = Console.ReadLine();
+                                    Begivenheder Event = _eventRepository.GetByName(eventName);
+                                    _eventRepository.DeleteEvent(Event);
+                                    Console.WriteLine("Begivenheden er slettet");
+                                    Console.WriteLine("\nTryk en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                }
+                                break;
+                            
+                    case 16:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
                             RunUI();
                         }
                         break;
-                        }
-
-
                 }
+
+
             }
-        
-        
+
+        }
+    
+
 
         
     
@@ -432,7 +540,7 @@ namespace Hillerød_Sejlklub
         {
             Console.WriteLine("1.Book en båd");
             Console.WriteLine("2.Vis alle bådene");
-            Console.WriteLine("3.Begivenheder");
+            Console.WriteLine("3.Begivenhed");
             Console.WriteLine("4.Blogs");
             Console.WriteLine("5.Log ud");
         }
@@ -441,7 +549,7 @@ namespace Hillerød_Sejlklub
         {
             Console.WriteLine("1.Book en båd");
             Console.WriteLine("2.Vis alle bådene");
-            Console.WriteLine("3.Begivenheder");
+            Console.WriteLine("3.Begivenhed");
             Console.WriteLine("4.Blogs");
             Console.WriteLine("5.Opret blog");
             Console.WriteLine("6.Log ud");
@@ -465,7 +573,10 @@ namespace Hillerød_Sejlklub
             Console.WriteLine("10.Vis alle bookinger");
             Console.WriteLine("11.Opdater booking");
             Console.WriteLine("12.Slet booking");
-            Console.WriteLine("13.Log ud");
+            Console.WriteLine("13.Opret en begivenhed");
+            Console.WriteLine("14.Opdater en begivenhed");
+            Console.WriteLine("15.Slet en begivenhed");
+            Console.WriteLine("16.Log ud");
         }
 
 
