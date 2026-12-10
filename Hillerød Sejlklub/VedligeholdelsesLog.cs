@@ -36,6 +36,7 @@ namespace Hillerød_Sejlklub
         {
             Vedligeholdelse,
             Reparation,
+            DriftsKlar
 
         }
             

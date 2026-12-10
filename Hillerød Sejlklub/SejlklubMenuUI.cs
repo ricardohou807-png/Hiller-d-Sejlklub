@@ -124,6 +124,8 @@ namespace Hillerød_Sejlklub
                     case 2:
                         Console.WriteLine("Her er alle bådene:");
                         GetAllBoats();
+                        Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                        Console.ReadKey();
                         break;
 
                     case 3:
@@ -290,28 +292,124 @@ namespace Hillerød_Sejlklub
                         break;
 
                     case 9:
-                        if (loggedInMedlem.Type == Medlem.MemberType.Admin) ;
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
-                            Console.WriteLine("Her kan du oprette en båd: ");
+                            Console.WriteLine("Her kan du oprette en båd.\nIndtast bådens ID: ");
                             int boatId = Convert.ToInt32(Console.ReadLine());
 
-                            Console.WriteLine("Indtast navn: ");
+                            Console.WriteLine("Indtast bådens navn: ");
                             string boatName = Console.ReadLine();
 
-                            Console.WriteLine("Indtast type: ");
+                            Console.WriteLine("Indtast bådens type: ");
                             string boatType = Console.ReadLine();
 
-                            Console.WriteLine("Hvad er længden?: ");
+                            Console.WriteLine("Hvad er bådens model?: ");
+                            string boatModel = Console.ReadLine();
+
+                            Console.WriteLine("Hvad er bådens længden?: ");
                             double boatLength = Convert.ToDouble(Console.ReadLine());
 
-                            Console.WriteLine("Indtast båadens byggeår");
+                            Console.WriteLine("Indtast bådens byggeår");
                             int boatYear = Convert.ToInt32(Console.ReadLine());
-                        }
+
+                            Både båd = new Både(boatId, boatName, boatType, boatModel, boatLength, boatYear);
+
+                            _bådeRepository.AddBoat(båd);
+                            Console.WriteLine("Båden er oprettet.");
+                            Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                            Console.ReadKey();
+
+                        } 
                 
                         break;
-                
+
+                    case 10:
+
+                        if(loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her kan du opdatere en båd\nIndtast bådens ID: ");
+                            int boatId = Convert.ToInt32(Console.ReadLine());
+                            Både boatToUpdate = _bådeRepository.GetById(boatId);
+                            Console.WriteLine("Hvad vil du gerne opdatere?: (1) ID, (2) Navn, (3) Type, (4) Model, (5) Længde, (6) Byggeår");
+                            int updateChoice = Convert.ToInt32(Console.ReadLine());
+
+                            switch (updateChoice)
+                            {
+                                
+                                case 1:
+                                    Console.WriteLine("Indtast det nye ID:");
+                                    int newId = Convert.ToInt32(Console.ReadLine());
+                                    boatToUpdate.BoatId = newId;
+                                    _bådeRepository.UpdateBoat(boatToUpdate);
+                                    Console.WriteLine("Båden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+
+                                case 2:
+                                    Console.WriteLine("Indtast det nye navn:");
+                                    string newName = Console.ReadLine();
+                                    boatToUpdate.BoatName = newName;
+                                    _bådeRepository.UpdateBoat(boatToUpdate);
+                                    Console.WriteLine("Båden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+
+                                case 3:
+                                    Console.WriteLine("Indtast bådens type:");
+                                    string newType = Console.ReadLine();
+                                    boatToUpdate.Type = newType;
+                                    _bådeRepository.UpdateBoat(boatToUpdate);
+                                    Console.WriteLine("Båden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+
+                                case 4:
+                                    Console.WriteLine("Indtast bådens model:");
+                                    string newModel = Console.ReadLine();
+                                    boatToUpdate.Model = newModel;
+                                    _bådeRepository.UpdateBoat(boatToUpdate);
+                                    Console.WriteLine("Båden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+
+                                case 5:
+                                    Console.WriteLine("Indtast bådens byggeår:");
+                                    int newYear = Convert.ToInt32(Console.ReadLine());
+                                    boatToUpdate.ByggeÅr = newYear;
+                                    _bådeRepository.UpdateBoat(boatToUpdate);
+                                    Console.WriteLine("Båden er opdateret.");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    break;
+                            }
 
 
+                        }
+                        break;
+                    case 11:
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+
+
+                        }
+                        break;
+
+                    case 12:
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her kan du slette en båd.\nIndtast bådens ID: ");
+                            int boatId = Convert.ToInt32(Console.ReadLine());
+                            Både boat = _bådeRepository.GetById(boatId);
+                            _bådeRepository.DeleteBoat(boat);
+                            Console.WriteLine("Båden er slettet");
+                            Console.WriteLine("\nTryk en tast for at fortsætte...");
+                            Console.ReadKey();
+                          }
+                        break;
                     case 13:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
@@ -362,7 +460,7 @@ namespace Hillerød_Sejlklub
             Console.WriteLine("9.Opret en båd");
             Console.WriteLine("10.Opdater en båd");
             Console.WriteLine("11.Anmelde Reparation/Vedligeholdelse");
-            Console.WriteLine("12.Slette en båd");
+            Console.WriteLine("12.Slet en båd");
             Console.WriteLine("9.Opret booking");
             Console.WriteLine("10.Vis alle bookinger");
             Console.WriteLine("11.Opdater booking");
