@@ -146,33 +146,75 @@ namespace Hillerød_Sejlklub
                                 foreach (Medlem medlem in begivenhed.Participants)
                                 {
                                     Console.WriteLine($"Deltager for {eventName} er: {medlem.MemberName}");
-                                    Console.WriteLine();
-                                    Thread.Sleep(2000);
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    MainMenu();
+                                
                                 }
                             }
                             break;
 
 
 
+                        
+
+                        case 5:
+
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her er vores medlemmer:");
+                            GetAllMembers();
+                            Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                            Console.ReadKey();
+
+                            MainMenu();
 
 
-                        case 6:
+                        }
 
-                                    if (loggedInMedlem.Type == Medlem.MemberType.Admin)
-                                    {
-                                        Console.WriteLine("Her er vores medlemmer:");
-                                        GetAllMembers();
-                                        RunUI();
-                                    }
-                                    else
+                        else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
+                        {
+                            Console.WriteLine("Du kan oprette en ny blog:");
+                            // Opret blog logik her
+                            
+                            
+                            
+                            Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                            Console.ReadKey();
+                            MainMenu();
+                                }
+
+                        else if (loggedInMedlem.Type == Medlem.MemberType.Medlem)
+
                                     {
                                         Console.WriteLine("Du er logget ud.");
                                         RunUI();
                                     }
                                 
                                 break;
+
+                    case 6:
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her kan du oprette et nyt medlem.\nIndtast medlemsnummer:");
+                            int memberId = Convert.ToInt32(Console.ReadLine());
+
+                            Console.Write("Indtast navn: ");
+                            string name = Console.ReadLine();
+
+                            Console.Write("Indtast telefonnummer: ");
+                            string phone = Console.ReadLine();
+
+                            Medlem member = new Medlem(memberId, name, phone, Medlem.MemberType.Medlem);
+
+                            _memberRepository.AddMember(member);
+                            Console.WriteLine("Medlemmet er oprettet.");
+                            Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                            Console.ReadKey();
                             
-                    }
+                        }
+                        break;
+                }
                 }
 
 
@@ -206,8 +248,8 @@ namespace Hillerød_Sejlklub
             Console.WriteLine("2.Se alle bådene");
             Console.WriteLine("3.Begivenheder");
             Console.WriteLine("4.Blogs");
-            Console.WriteLine("5.Opret medlem");
-            Console.WriteLine("6.Vis alle medlemmer");
+            Console.WriteLine("5.Vis alle medlemmer");
+            Console.WriteLine("6.Opret medlem");
             Console.WriteLine("7.Opdater medlem");
             Console.WriteLine("8.Slet medlem");
             Console.WriteLine("9.Opret booking");
