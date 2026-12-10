@@ -293,7 +293,7 @@ namespace Hillerød_Sejlklub
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin) ;
                         {
                             Console.WriteLine("Her kan du oprette en båd: ");
-                            int boatId = Convert.ToInt32(Console.ReadLine();
+                            int boatId = Convert.ToInt32(Console.ReadLine());
 
                             Console.WriteLine("Indtast navn: ");
                             string boatName = Console.ReadLine();
