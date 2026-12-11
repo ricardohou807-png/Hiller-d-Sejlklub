@@ -592,6 +592,8 @@ namespace Hillerød_Sejlklub
             Console.WriteLine("9.Opret en båd");
             Console.WriteLine("10.Opdater en båd");
             Console.WriteLine("11.Anmelde Reparation/Vedligeholdelse");
+            Console.WriteLine("Log med fejlene");
+           //  VedligeholdelsesLog per båd
             Console.WriteLine("12.Slet en båd");
             Console.WriteLine();
             Console.ForegroundColor = ConsoleColor.Blue;
