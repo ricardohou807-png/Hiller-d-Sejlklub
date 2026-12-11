@@ -135,7 +135,8 @@ namespace Hillerød_Sejlklub
 
                         Console.WriteLine("Både der sejler med forventet ankomst:");
                         Getactiveboat();
-
+                        Console.WriteLine("\nTryk en tast for at fortsætte...");
+                        Console.ReadKey();
                         break;
 
                     case 3:
@@ -579,10 +580,10 @@ namespace Hillerød_Sejlklub
             Console.WriteLine("10.Opdater en båd");
             Console.WriteLine("11.Anmelde Reparation/Vedligeholdelse");
             Console.WriteLine("12.Slet en båd");
-            Console.WriteLine("9.Opret booking");
-            Console.WriteLine("10.Vis alle bookinger");
-            Console.WriteLine("11.Opdater booking");
-            Console.WriteLine("12.Slet booking");
+            //Console.WriteLine("9.Opret booking");
+            //Console.WriteLine("10.Vis alle bookinger");
+            //Console.WriteLine("11.Opdater booking");
+            //Console.WriteLine("12.Slet booking");
             Console.WriteLine("13.Opret en begivenhed");
             Console.WriteLine("14.Opdater en begivenhed");
             Console.WriteLine("15.Slet en begivenhed");
