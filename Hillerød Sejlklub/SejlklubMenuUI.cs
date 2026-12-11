@@ -17,14 +17,16 @@ namespace Hillerød_Sejlklub
 
         private IMedlemRepository _memberRepository;
 
+        private IBookingRepository _bookingRepository;
+
         private Medlem loggedInMedlem;
-        public SejlklubMenuUI(BookingService bookingService, IBådeRepository bådRepository, IBegivenhederRepository eventRepository, IMedlemRepository memberRepository)
+        public SejlklubMenuUI(BookingService bookingService, IBådeRepository bådRepository, IBegivenhederRepository eventRepository, IMedlemRepository memberRepository, IBookingRepository bookingRepository)
         {
             _bookingService = bookingService;
             _bådeRepository = bådRepository;
             _eventRepository = eventRepository;
             _memberRepository = memberRepository;
-
+            _bookingRepository = bookingRepository;
         }
 
 
@@ -42,7 +44,7 @@ namespace Hillerød_Sejlklub
                 if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                 {
                     Console.ForegroundColor = ConsoleColor.Blue;
-                    Console.WriteLine($"Velkommen administrator {loggedInMedlem.MemberName}!Dejligt at du er her!!");
+                    Console.WriteLine($"Velkommen administrator {loggedInMedlem.MemberName}! Dejligt at du er her!!");
                     Console.ResetColor();
                     Console.WriteLine();
                     MainMenu();
@@ -108,83 +110,106 @@ namespace Hillerød_Sejlklub
 
                 }
 
-                    int choice = Convert.ToInt32(Console.ReadLine());
+                int choice = Convert.ToInt32(Console.ReadLine());
 
 
-                    switch (choice)
-                    {
-                        case 1:
-                            Console.WriteLine("Her kan du booke en båd:");
-                            GetAllMembers();
-                            break;
+                switch (choice)
+                {
+                    case 1:
+                        Console.ForegroundColor = ConsoleColor.Blue;
+                        Console.WriteLine("Her kan du booke en båd:");
+                        Console.ResetColor();
+                        _bookingRepository.BookBoat(loggedInMedlem);
+                        //
+                        break;
 
 
 
-                        case 2:
-                            Console.WriteLine("Her er alle bådene:");
-                            GetAllBoats();
-                            break;
+                    case 2:
+                        //  Console.WriteLine("Her er alle bådene:");
+                        //  GetAllBoats();
+                        //    
 
-                        case 3:
+                        Console.WriteLine("Både der sejler med forventet ankomst:");
+                        Getactiveboat();
 
-                            Console.WriteLine("Vores begivenheder er:");
-                            GetAllEvents();
-                            Console.WriteLine("Vil du tilmelde dig til en begivenhed? (ja/nej)");
-                            string answer = Console.ReadLine();
-                            if (answer == "ja")
+                        break;
+
+                    case 3:
+
+                        Console.WriteLine("Vores begivenheder er:");
+                        GetAllEvents();
+                        Console.WriteLine("Vil du tilmelde dig til en begivenhed? (ja/nej)");
+                        string answer = Console.ReadLine();
+
+                        if (answer == "ja")
+                        {
+                            Console.WriteLine("Indtast dit medlemsnummer:");
+                            int memberId = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("Indtast navnet på begivenheden, du vil tilmelde dig:");
+                            string eventName = Console.ReadLine();
+                            _eventRepository.RegisterMemberToEvent(memberId, eventName, _memberRepository);
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            Console.WriteLine("Tillykke!!, du er tilmeldt!!");
+                            Console.ResetColor();
+                            Begivenheder begivenhed = _eventRepository.GetByName(eventName);
+
+                            foreach (Medlem medlem in begivenhed.Participants)
                             {
-                                Console.WriteLine("Indtast dit medlemsnummer:");
-                                int memberId = Convert.ToInt32(Console.ReadLine());
-                                Console.WriteLine("Indtast navnet på begivenheden, du vil tilmelde dig:");
-                                string eventName = Console.ReadLine();
-                                _eventRepository.RegisterMemberToEvent(memberId, eventName, _memberRepository);
-                                Console.ForegroundColor = ConsoleColor.Yellow;
-                                Console.WriteLine("Tillykke!!, du er tilmeldt!!");
-                                Console.ResetColor();
-                                Begivenheder begivenhed = _eventRepository.GetByName(eventName);
-
-                                foreach (Medlem medlem in begivenhed.Participants)
-                                {
-                                    Console.WriteLine($"Deltager for {eventName} er: {medlem.MemberName}");
-                                    Console.WriteLine();
-                                    Thread.Sleep(2000);
-                                }
+                                Console.WriteLine($"Deltager for {eventName} er: {medlem.MemberName}");
+                                Console.WriteLine();
+                                Thread.Sleep(2000);
                             }
+                        }
+                        break;
+
+
+
+
+
+                    case 6:
+
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her er vores medlemmer:");
+                            GetAllMembers();
+                            RunUI();
+                        }
+                        else
+                        {
+                            Console.WriteLine("Du er logget ud.");
+                            RunUI();
+                        }
+
+                        break;
+
+                    case 13:
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("TAK for denne gang");
                             break;
+                        }
+                        else
+                        {
+                            Console.WriteLine("Du er logget ud.");
+                            break;
+                        }
 
 
 
-
-
-                        case 6:
-
-                                    if (loggedInMedlem.Type == Medlem.MemberType.Admin)
-                                    {
-                                        Console.WriteLine("Her er vores medlemmer:");
-                                        GetAllMembers();
-                                        RunUI();
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("Du er logget ud.");
-                                        RunUI();
-                                    }
-                                
-                                break;
-                            
-                    }
                 }
-
-
             }
-        
-    
+
+
+        }
+
+
 
 
         public void ShowMemberMenu()
         {
             Console.WriteLine("1.Book en båd");
-            Console.WriteLine("2.Se alle bådene");
+            Console.WriteLine("2.Se forventet ankomst for bådene");
             Console.WriteLine("3.Begivenheder");
             Console.WriteLine("4.Blogs");
             Console.WriteLine("5.Log ud");
@@ -193,7 +218,7 @@ namespace Hillerød_Sejlklub
         public void ShowBestyrelseMenu()
         {
             Console.WriteLine("1.Book en båd");
-            Console.WriteLine("2.Se alle bådene");
+            Console.WriteLine("2.Se forventet ankomst for bådene");
             Console.WriteLine("3.Begivenheder");
             Console.WriteLine("4.Blogs");
             Console.WriteLine("5.Opret blog");
@@ -203,32 +228,32 @@ namespace Hillerød_Sejlklub
         public void ShowAdminMenu()
         {
             Console.WriteLine("1.Book en båd");
-            Console.WriteLine("2.Se alle bådene");
+            Console.WriteLine("2.Se forventet ankomst for bådene");
             Console.WriteLine("3.Begivenheder");
             Console.WriteLine("4.Blogs");
             Console.WriteLine("5.Opret medlem");
             Console.WriteLine("6.Vis alle medlemmer");
             Console.WriteLine("7.Opdater medlem");
             Console.WriteLine("8.Slet medlem");
-            Console.WriteLine("9.Opret booking");
-            Console.WriteLine("10.Vis alle bookinger");
-            Console.WriteLine("11.Opdater booking");
-            Console.WriteLine("12.Slet booking");
+            //   Console.WriteLine("9.Opret booking");
+            //   Console.WriteLine("10.Vis alle bookinger");
+            //   Console.WriteLine("11.Opdater booking");
+            //   Console.WriteLine("12.Slet booking");
             Console.WriteLine("13.Log ud");
         }
 
 
-       public void GetAllMembers() 
-         {
+        public void GetAllMembers() // Admin menu 6
+        {
 
-           
+
             foreach (Medlem member in _memberRepository.GetAllMembers().Values)
-            
+
                 Console.WriteLine(member);
 
-           }
+        }
 
-        public void GetAllBoats()
+        public void GetAllBoats() // Admin menu ?
         {
 
             foreach (Både boat in _bådeRepository.GetAllBoats())
@@ -237,7 +262,7 @@ namespace Hillerød_Sejlklub
             }
         }
 
-        public void GetAllEvents()
+        public void GetAllEvents() // Admin menu 3
         {
             foreach (Begivenheder begivenhed in _eventRepository.GetAllEvents())
             {
@@ -245,9 +270,24 @@ namespace Hillerød_Sejlklub
                 Console.WriteLine();
             }
         }
+
+
+        public void Getactiveboat() //Admin menu 2
+        {
+
+            foreach (Booking booking in _bookingRepository.Getactiveboat())
+            {
+                Console.ForegroundColor = ConsoleColor.Blue;
+                Console.WriteLine(booking);
+                Console.ResetColor();
+            }
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine();
+
         }
-
-
     }
-    
+}
+
+
 
