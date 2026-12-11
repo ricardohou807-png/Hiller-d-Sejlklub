@@ -117,10 +117,15 @@ namespace Hillerød_Sejlklub
                     switch (choice)
                     {
                         case 1:
-                            Console.WriteLine("Her kan du booke en båd:");
-                            GetAllMembers();
-                            break;
-
+                        //.WriteLine("Her kan du booke en båd:");
+                        //GetAllMembers();
+                        //break;
+                    
+                        Console.ForegroundColor = ConsoleColor.Blue;
+                        Console.WriteLine("Her kan du booke en båd:");
+                        Console.ResetColor();
+                        _bookingRepository.BookBoat(loggedInMedlem);
+                        break;
 
 
                     case 2:
