@@ -551,39 +551,52 @@ namespace Hillerød_Sejlklub
         {
             Console.WriteLine("1.Book en båd");
             Console.WriteLine("2.Se forventet ankomst for bådene");
-            Console.WriteLine("3.Begivenheder");
-            Console.WriteLine("4.Blogs");
-            Console.WriteLine("5.Log ud");
+            Console.WriteLine("3.Ankommet");
+            Console.WriteLine("4.Begivenheder");
+            Console.WriteLine("5.Blogs");
+            Console.WriteLine("6.Log ud");
         }
 
         public void ShowBestyrelseMenu()
         {
             Console.WriteLine("1.Book en båd");
             Console.WriteLine("2.Se forventet ankomst for bådene");
-            Console.WriteLine("3.Begivenheder");
-            Console.WriteLine("4.Blogs");
-            Console.WriteLine("5.Opret blog");
-            Console.WriteLine("6.Log ud");
+            Console.WriteLine("3.Ankommet");
+            Console.WriteLine("4.Begivenheder");
+            Console.WriteLine("5.Blogs");
+            Console.WriteLine("6.Opret blog");
+            Console.WriteLine("7.Log ud");
         }
 
         public void ShowAdminMenu()
         {
             Console.WriteLine("1.Book en båd");
             Console.WriteLine("2.Se forventet ankomst for bådene");
-            Console.WriteLine("3.Begivenheder");
-            Console.WriteLine("4.Blogs");
-            Console.WriteLine("5.Vis alle medlemmer");
-            Console.WriteLine("6.Opret medlem");
+            Console.WriteLine("3.Ankommet");
+            Console.WriteLine("4.Begivenheder");
+            Console.WriteLine("5.Blogs");
+            Console.WriteLine("6.Opret blog");
+            Console.WriteLine();
+            Console.ForegroundColor = ConsoleColor.DarkYellow;
+            Console.WriteLine("Medlemmer");
+            Console.ResetColor();
+            Console.WriteLine("7.Vis alle medlemmer");
+            Console.WriteLine("6.Opret medlem");  //kun admin
             Console.WriteLine("7.Opdater medlem");
             Console.WriteLine("8.Slet medlem");
+
+            Console.WriteLine();
+            Console.ForegroundColor = ConsoleColor.Magenta;
+            Console.WriteLine("Bådene");
+            Console.ResetColor();
             Console.WriteLine("9.Opret en båd");
             Console.WriteLine("10.Opdater en båd");
             Console.WriteLine("11.Anmelde Reparation/Vedligeholdelse");
             Console.WriteLine("12.Slet en båd");
-            //Console.WriteLine("9.Opret booking");
-            //Console.WriteLine("10.Vis alle bookinger");
-            //Console.WriteLine("11.Opdater booking");
-            //Console.WriteLine("12.Slet booking");
+            Console.WriteLine();
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.WriteLine("Begivenheder");
+            Console.ResetColor();
             Console.WriteLine("13.Opret en begivenhed");
             Console.WriteLine("14.Opdater en begivenhed");
             Console.WriteLine("15.Slet en begivenhed");
