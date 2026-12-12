@@ -5,7 +5,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using static Medlem;
 
-namespace Hillerød_Sejlklub
+namespace Hillerød_Sejlklub.Shared
 {
     public class SejlklubMenuUI
     {
@@ -534,6 +534,15 @@ namespace Hillerød_Sejlklub
                             RunUI();
                         }
                         break;
+
+                    case 17: // Afslut programmet
+                        Console.Clear();
+                        Console.WriteLine("Tak for denne gang!");
+                        Environment.Exit(0);
+                        break;
+
+
+
                 }
 
 
@@ -602,7 +611,8 @@ namespace Hillerød_Sejlklub
             Console.WriteLine("13.Opret en begivenhed");
             Console.WriteLine("14.Opdater en begivenhed");
             Console.WriteLine("15.Slet en begivenhed");
-            Console.WriteLine("16.Log ud");
+            Console.WriteLine("16.Log ud - vælg ny profil");
+            Console.WriteLine("17.Luk programmet");
         }
 
 

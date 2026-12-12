@@ -2,7 +2,7 @@
 using System.Linq;
 using System.IO;
 
-namespace Hillerød_Sejlklub
+namespace Hillerød_Sejlklub.Shared
 {
 
 
