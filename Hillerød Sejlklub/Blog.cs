@@ -7,27 +7,28 @@ namespace Hillerød_Sejlklub
 {
     public class Blog
     {
-        public int BlogID { get; set; }
-        public string Blognavn { get; set; }
+        public int BlogId { get; set; }
+        public string BlogName { get; set; }
         public string Content { get; set; }
-        public string ImagePath { get; set; }
+        
 
         //Kategori
         //H1
         //Metatekst
         //Metabeskrivelse
 
-        public Blog(string blognavn, string content, string imagePath)
+        public Blog(int id,string blognavn, string content)
         {
-            Blognavn = blognavn;
+            BlogId = id;
+            BlogName = blognavn;
             Content = content;
-            ImagePath = imagePath;
+           
         }
 
 
         public override string ToString()
         {
-            return $"Blognavn: {Blognavn}\nContent: {Content}\nImagePath: {ImagePath}";
+            return $"BlogNr: {BlogId}\nBlognavn: {BlogName}\nContent: {Content}";
         }
     }
 

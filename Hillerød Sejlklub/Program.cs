@@ -28,8 +28,8 @@ bookingRepository.addBooking(new Booking(80005, 9999, 105, "København", "07-12-
 //<<<<<<< HEAD
 //=======
 
-
-Blog blog1 = new Blog("Sommerfest", "Vi holder sommerfest den 15. juni kl. 18:00. Kom og vær med til en aften fyldt med sjov og hygge!", "sommerfest.jpg");
+IBlogRepository blogRepository = new BlogRepository();
+blogRepository.AddBlog(new Blog(1,"Sommerfest", "Vi holder sommerfest den 15. juni kl. 18:00. Kom og vær med til en aften fyldt med sjov og hygge!"));
 
 IMedlemRepository medlemRepository = new MedlemRepositoryDict();
 medlemRepository.AddMember(new Medlem(1001, "Jens Jensen", "23456272", Medlem.MemberType.Admin));
@@ -54,6 +54,6 @@ begivenhederRepository.AddEvent(new Begivenheder("Påskefrokost","Vi hygger os",
 // MENU
 //***********
 
-SejlklubMenuUI menuUI = new SejlklubMenuUI(new BookingService(), bådRepository, begivenhederRepository,medlemRepository,bookingRepository);
+SejlklubMenuUI menuUI = new SejlklubMenuUI(new BookingService(), bådRepository, begivenhederRepository,medlemRepository,bookingRepository,blogRepository);
 
 menuUI.RunUI();

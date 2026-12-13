@@ -20,14 +20,17 @@ namespace Hillerød_Sejlklub.Shared
 
         private IBookingRepository _bookingRepository;
 
+        private IBlogRepository _blogRepository;
+
         private Medlem loggedInMedlem;
-        public SejlklubMenuUI(BookingService bookingService, IBådeRepository bådRepository, IBegivenhederRepository eventRepository, IMedlemRepository memberRepository, IBookingRepository bookingRepository)
+        public SejlklubMenuUI(BookingService bookingService, IBådeRepository bådRepository, IBegivenhederRepository eventRepository, IMedlemRepository memberRepository, IBookingRepository bookingRepository, IBlogRepository blogRepository)
         {
             _bookingService = bookingService;
             _bådeRepository = bådRepository;
             _eventRepository = eventRepository;
             _memberRepository = memberRepository;
             _bookingRepository = bookingRepository;
+            _blogRepository = blogRepository;
         }
 
 
@@ -114,13 +117,10 @@ namespace Hillerød_Sejlklub.Shared
                 int choice = Convert.ToInt32(Console.ReadLine());
 
 
-                    switch (choice)
-                    {
-                        case 1:
-                        //.WriteLine("Her kan du booke en båd:");
-                        //GetAllMembers();
-                        //break;
-                    
+                switch (choice)
+                {
+                    case 1:
+
                         Console.ForegroundColor = ConsoleColor.Blue;
                         Console.WriteLine("Her kan du booke en båd:");
                         Console.ResetColor();
@@ -172,7 +172,7 @@ namespace Hillerød_Sejlklub.Shared
 
 
 
-                    case 5:
+                    case 4:
 
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
@@ -182,32 +182,43 @@ namespace Hillerød_Sejlklub.Shared
                             Console.ReadKey();
 
                             MainMenu();
-
-
                         }
+
 
                         else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
                         {
-                            Console.WriteLine("Du kan oprette en ny blog:");
-                            // Opret blog logik her
+                            Console.WriteLine("Vores begivenheder er:");
+                            GetAllEvents();
+                            Console.WriteLine("Vil du tilmelde dig til en begivenhed? (ja/nej)");
+                            string answer1 = Console.ReadLine();
+                            if (answer1 == "ja")
+                            {
+                                Console.WriteLine("Indtast dit medlemsnummer:");
+                                int memberId = Convert.ToInt32(Console.ReadLine());
+                                Console.WriteLine("Indtast navnet på begivenheden, du vil tilmelde dig:");
+                                string eventName = Console.ReadLine();
+                                _eventRepository.RegisterMemberToEvent(memberId, eventName, _memberRepository);
+                                Console.ForegroundColor = ConsoleColor.Yellow;
+                                Console.WriteLine("Tillykke!!, du er tilmeldt!!");
+                                Console.ResetColor();
+                                Begivenheder begivenhed = _eventRepository.GetByName(eventName);
 
+                                foreach (Medlem medlem in begivenhed.Participants)
+                                {
+                                    Console.WriteLine($"Deltager for {eventName} er: {medlem.MemberName}");
+                                    Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                                    Console.ReadKey();
+                                    MainMenu();
 
+                                }
 
-                            Console.WriteLine("\nTryk på en tast for at fortsætte...");
-                            Console.ReadKey();
-                            MainMenu();
+                            }
+                          
                         }
-
-                        else if (loggedInMedlem.Type == Medlem.MemberType.Medlem)
-
-                        {
-                            Console.WriteLine("Du er logget ud.");
-                            RunUI();
-                        }
-
                         break;
 
-                    case 6:
+
+                    case 5:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
                             Console.WriteLine("Her kan du oprette et nyt medlem.\nIndtast medlemsnummer:");
@@ -229,14 +240,18 @@ namespace Hillerød_Sejlklub.Shared
                         }
 
 
-                        else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
-
+                        else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse || loggedInMedlem.Type == Medlem.MemberType.Medlem)
                         {
-                            RunUI();
+                            Console.WriteLine("Her er vores blogs:");
+                            GetAllBlogs();
+                            Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                            Console.ReadKey();
+
+                            MainMenu();
                         }
                         break;
 
-                    case 7:
+                    case 6:
 
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
@@ -288,7 +303,7 @@ namespace Hillerød_Sejlklub.Shared
                         }
                         break;
 
-                    case 8:
+                    case 7:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
                             Console.WriteLine("Her kan du slette et medlem.\nIndtast medlemsnummer:");
@@ -302,7 +317,7 @@ namespace Hillerød_Sejlklub.Shared
                         }
                         break;
 
-                    case 9:
+                    case 8:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
                             Console.WriteLine("Her kan du oprette en båd.\nIndtast bådens ID: ");
@@ -334,7 +349,7 @@ namespace Hillerød_Sejlklub.Shared
 
                         break;
 
-                    case 10:
+                    case 9:
 
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
@@ -401,6 +416,8 @@ namespace Hillerød_Sejlklub.Shared
 
                         }
                         break;
+                    case 10:
+
                     case 11:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
@@ -454,7 +471,7 @@ namespace Hillerød_Sejlklub.Shared
                         break;
 
                     case 14:
-                        if(loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
                             Console.WriteLine("Her kan du opdatere en begivenhed.\nIndtast begivenhedsnavn: ");
                             string eventName = Console.ReadLine();
@@ -510,50 +527,146 @@ namespace Hillerød_Sejlklub.Shared
                                     Console.ReadKey();
                                     break;
 
-                                 }
-                           }
-                        break;
-
-                    case 15:
-                        
-                                if (loggedInMedlem.Type == Medlem.MemberType.Admin)
-                                {
-                                    Console.WriteLine("Her kan du slette en begivenhed.\nIndtast begivenhedensnavn: ");
-                                    string eventName = Console.ReadLine();
-                                    Begivenheder Event = _eventRepository.GetByName(eventName);
-                                    _eventRepository.DeleteEvent(Event);
-                                    Console.WriteLine("Begivenheden er slettet");
-                                    Console.WriteLine("\nTryk en tast for at fortsætte...");
-                                    Console.ReadKey();
-                                }
-                                break;
-                            
-                    case 16:
-                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
-                        {
-                            RunUI();
+                            }
                         }
                         break;
 
-                    case 17: // Afslut programmet
-                        Console.Clear();
-                        Console.WriteLine("Tak for denne gang!");
-                        Environment.Exit(0);
+                    case 15:
+
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her kan du slette en begivenhed.\nIndtast begivenhedensnavn: ");
+                            string eventName = Console.ReadLine();
+                            Begivenheder Event = _eventRepository.GetByName(eventName);
+                            _eventRepository.DeleteEvent(Event);
+                            Console.WriteLine("Begivenheden er slettet");
+                            Console.WriteLine("\nTryk en tast for at fortsætte...");
+                            Console.ReadKey();
+                        }
                         break;
 
 
+                    case 17:
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her er vores blogs:");
+                            GetAllBlogs();
+                            Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                            Console.ReadKey();
 
-                }
+                            MainMenu();
+                        }
+                        break;
+                    
+
+                    case 18:
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her kan du oprette en blog\nIndtast blognummer: ");
+                            int blogNr = Convert.ToInt32(Console.ReadLine());
+
+                            Console.WriteLine("Hvad er blogs navnet?: ");
+                            string blogName = Console.ReadLine();
+
+                            Console.WriteLine("Skriv bloggen: ");
+                            string blogContent = Console.ReadLine();
+
+                            Blog blog = new Blog(blogNr, blogName, blogContent);
+
+                            _blogRepository.AddBlog(blog);
+                            Console.WriteLine("Bloggen er oprettet");
+                            Console.WriteLine("\nTryk en tast for at fortsætte...");
+                            Console.ReadKey();
+                        }
+                            break;
+                        
+
+                    case 19:
+
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her kan du redigere indlæggene\nIndtast blogs nummeret: ");
+                            int blogNr = Convert.ToInt32(Console.ReadLine());
+                            Blog blogToUpdate = _blogRepository.GetById(blogNr);
+                            Console.WriteLine("Hvad vil du gerne redigere? (1) Blogsnummer, (2) Blogsnavn, (3) Blogsindhold");
+                            int updateChoice = Convert.ToInt32(Console.ReadLine());
+
+                            switch (updateChoice)
+                            {
+                                case 1:
+                                    Console.WriteLine("Indtast det nye nummer: ");
+                                    int newId = Convert.ToInt32(Console.ReadLine());
+                                    blogToUpdate.BlogId = newId;
+                                    _blogRepository.UpdateBlog(blogToUpdate);
+                                    Console.WriteLine("Bloggen er redigeret");
+                                    Console.WriteLine("\nTryk en tast for fortsætte");
+                                    Console.ReadKey();
+                                    break;
+
+                                case 2:
+                                    Console.WriteLine("Indtast det nye navn");
+                                    string newName = Console.ReadLine();
+                                    blogToUpdate.BlogName = newName;
+                                    _blogRepository.UpdateBlog(blogToUpdate);
+                                    Console.WriteLine("Bloggen er redigeret");
+                                    Console.WriteLine("\nTryk en tast for fortsætte");
+                                    Console.ReadKey();
+                                    break;
+
+                                case 3:
+                                    Console.WriteLine("Skriv det nye indhold");
+                                    string newContent = Console.ReadLine();
+                                    blogToUpdate.Content = newContent;
+                                    _blogRepository.UpdateBlog(blogToUpdate);
+                                    Console.WriteLine("Bloggen er redigeret");
+                                    Console.WriteLine("\nTryk en tast for fortsætte");
+                                    Console.ReadKey();
+                                    break;
+
+                            }
+                        }
+                        break;
+
+                    case 20:
+
+                        if(loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Her kan du slette en blog.\nIndtast blogsnummer: ");
+                            int blogNr = Convert.ToInt32(Console.ReadLine);
+                            Blog blog = _blogRepository.GetById(blogNr);
+                            _blogRepository.DeleteBlog(blog);
+                            Console.WriteLine("Bloggen er slettet");
+                            Console.WriteLine("Tryk en tast for at fortsætte...");
+                            Console.ReadKey();
+                        }
+                        break;
+
+                    case 21:
+                            if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                            {
+                                RunUI();
+                            }
+                            break;
+
+                        case 22: // Afslut programmet
+                            Console.Clear();
+                            Console.WriteLine("Tak for denne gang!");
+                            Environment.Exit(0);
+                            break;
+
+
+
+                        }
 
 
             }
 
         }
-    
 
 
-        
-    
+
+
+
 
 
         public void ShowMemberMenu()
@@ -574,7 +687,9 @@ namespace Hillerød_Sejlklub.Shared
             Console.WriteLine("4.Begivenheder");
             Console.WriteLine("5.Blogs");
             Console.WriteLine("6.Opret blog");
-            Console.WriteLine("7.Log ud");
+            Console.WriteLine("7.Redigere blog");
+            Console.WriteLine("8.Slet blog");
+            Console.WriteLine("9.Log ud");
         }
 
         public void ShowAdminMenu()
@@ -582,37 +697,34 @@ namespace Hillerød_Sejlklub.Shared
             Console.WriteLine("1.Book en båd");
             Console.WriteLine("2.Se forventet ankomst for bådene");
             Console.WriteLine("3.Ankommet");
-            Console.WriteLine("4.Begivenheder");
-            Console.WriteLine("5.Blogs");
-            Console.WriteLine("6.Opret blog");
             Console.WriteLine();
-            Console.ForegroundColor = ConsoleColor.DarkYellow;
-            Console.WriteLine("Medlemmer");
-            Console.ResetColor();
-            Console.WriteLine("7.Vis alle medlemmer");
-            Console.WriteLine("6.Opret medlem");  //kun admin
-            Console.WriteLine("7.Opdater medlem");
-            Console.WriteLine("8.Slet medlem");
 
-            Console.WriteLine();
+            Console.ForegroundColor = ConsoleColor.DarkYellow;
+            Console.Write("Medlemmer                                                   ");
+            Console.ResetColor();
             Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("Bådene");
             Console.ResetColor();
-            Console.WriteLine("9.Opret en båd");
-            Console.WriteLine("10.Opdater en båd");
-            Console.WriteLine("11.Anmelde Reparation/Vedligeholdelse");
-            Console.WriteLine("Log med fejlene");
-           //  VedligeholdelsesLog per båd
-            Console.WriteLine("12.Slet en båd");
+            Console.WriteLine("4.Vis alle medlemmer                                      8.Opret en båd");
+            Console.WriteLine("5.Opret medlem                                            9.Opdater en båd");  
+            Console.WriteLine("6.Opdater medlem                                          10.Anmelde Reparation/Vedligeholdelse");
+            Console.WriteLine("7.Slet medlem                                             11.Log med fejlene");
+            Console.WriteLine("                                                          12.Slet en båd");
             Console.WriteLine();
-            Console.ForegroundColor = ConsoleColor.Blue;
-            Console.WriteLine("Begivenheder");
+           
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Begivenheder                                                 ");
             Console.ResetColor();
-            Console.WriteLine("13.Opret en begivenhed");
-            Console.WriteLine("14.Opdater en begivenhed");
-            Console.WriteLine("15.Slet en begivenhed");
-            Console.WriteLine("16.Log ud - vælg ny profil");
-            Console.WriteLine("17.Luk programmet");
+            Console.ForegroundColor = ConsoleColor.DarkGreen;
+            Console.WriteLine("Blog");
+            Console.ResetColor();
+            Console.WriteLine("13.Begivenheder                                           17.Vis alle blogs");
+            Console.WriteLine("14.Opret en begivenhed                                    18.Opret blog");
+            Console.WriteLine("15.Opdater en begivenhed                                  19.Redigere blog");
+            Console.WriteLine("16.Slet en begivenhed                                     20.Slet blog");
+            Console.WriteLine();
+           
+            Console.WriteLine("21.Log ud - vælg ny profil                                22.Luk programmet");
         }
 
 
@@ -644,6 +756,13 @@ namespace Hillerød_Sejlklub.Shared
             }
         }
 
+        public void GetAllBlogs()
+        { 
+        foreach (Blog blog in _blogRepository.GetAllBlogs().Values)
+            {
+            Console.WriteLine(blog);
+            }   
+}
 
         public void Getactiveboat() //Admin menu 2
         {
