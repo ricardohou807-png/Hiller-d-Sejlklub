@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Registrér hjemkomst | Hillerød Sejlklub</title>
+    <link rel="stylesheet" href="CSS/SailPilot.css">
+</head>
+<body>
+    <main class="arbejdsomraade">
+        <h2>
+            <img src="Images/baad.svg" width="35" height="35" alt="">
+            REGISTRÉR HJEMKOMST
+        </h2>
+
+        <form id="hjemkomstForm" class="formular" autocomplete="off">
+            <h3>Velkommen hjem!</h3>
+            <p>Vi håber, at I har haft en god tur på vandet.</p>
+            <br>
+            <label for="bookingId">Bookingnummer</label>
+            <input type="text" id="bookingId" inputmode="numeric"
+                   pattern="800(0[1-9]|1[01])" placeholder="80001 – 80011"
+                   title="Indtast et bookingnummer fra 80001 til 80011" required>
+
+            <fieldset>
+                <legend>Er båden sejlklar igen?</legend>
+                <div class="valgmuligheder">
+                    <label><input type="radio" name="sejlklar" value="ja" required> Ja</label>
+                    <label><input type="radio" name="sejlklar" value="nej"> Nej</label>
+                </div>
+            </fieldset>
+
+            <div id="fejlOmraade" hidden>
+                <label for="fejlbeskrivelse">Beskriv fejl og mangler</label>
+                <textarea id="fejlbeskrivelse" rows="5"
+                          placeholder="Beskriv, hvad der er galt med båden..." disabled></textarea>
+            </div>
+
+            <button type="submit" class="knap-primaer">Vi er ankommet</button>
+        </form>
+
+        <div id="kvittering" class="kvittering" role="status" hidden>
+            <h2 tabindex="-1">Tak for i dag!</h2>
+            <p>Vi glæder os til at se jer igen.</p>
+        </div>
+        <a class="menupunkt" href="HillerødSejlKlub.html">← Tilbage til hovedmenu</a>
+    </main>
+
+    <script>
+        const formular = document.getElementById("hjemkomstForm");
+        const fejlOmraade = document.getElementById("fejlOmraade");
+        const fejlbeskrivelse = document.getElementById("fejlbeskrivelse");
+        const kvittering = document.getElementById("kvittering");
+
+        // Ved Nej skal brugeren beskrive fejlen.
+        function visFejlfelt() {
+            const vis = formular.elements.sejlklar.value === "nej";
+            fejlOmraade.hidden = !vis;
+            fejlbeskrivelse.disabled = !vis;
+            fejlbeskrivelse.required = vis;
+
+            if (!vis) {
+                fejlbeskrivelse.value = "";
+            }
+            fejlbeskrivelse.setCustomValidity(
+                vis && fejlbeskrivelse.value.trim() === ""
+                    ? "Beskriv venligst fejl og mangler." : ""
+            );
+        }
+
+        formular.addEventListener("change", visFejlfelt);
+        fejlbeskrivelse.addEventListener("input", visFejlfelt);
+        visFejlfelt();
+
+        // Prototypen viser en kvittering uden at sende eller gemme data.
+        formular.addEventListener("submit", function (event) {
+            event.preventDefault();
+            formular.hidden = true;
+            kvittering.hidden = false;
+            kvittering.querySelector("h2").focus();
+        });
+    </script>
+</body>
+</html>

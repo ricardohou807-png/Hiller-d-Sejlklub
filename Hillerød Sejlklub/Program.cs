@@ -51,7 +51,6 @@ begivenhederRepository.AddEvent(new Begivenheder("Sommerfest", "Vi fejrer Sankt 
 begivenhederRepository.AddEvent(new Begivenheder("Påskefrokost","Vi hygger os", new DateTime(2026, 4, 5, 13, 00, 00), new DateTime(2026, 4, 5, 18, 00, 00), "Hillerød Sejlklub"));
 
 
-
 // MENU
 //***********
 
