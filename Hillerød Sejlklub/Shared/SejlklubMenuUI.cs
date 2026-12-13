@@ -50,7 +50,6 @@ namespace Hillerød_Sejlklub.Shared
                     Console.ForegroundColor = ConsoleColor.Blue;
                     Console.WriteLine($"Velkommen administrator {loggedInMedlem.MemberName}! Dejligt at du er her!!");
                     Console.ResetColor();
-                    Console.WriteLine();
                     MainMenu();
                     return;
                 }
@@ -784,16 +783,16 @@ namespace Hillerød_Sejlklub.Shared
             Console.ForegroundColor = ConsoleColor.DarkYellow;
             Console.Write("Medlemmer                                                 ");
             Console.ResetColor();
-            Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.Write("Begivenheder                                               ");
+            Console.ForegroundColor = ConsoleColor.Magenta;
+            Console.WriteLine("Begivenheder                                               ");
             Console.ResetColor();
             Console.WriteLine("4.Vis alle medlemmer                                      14.Begivenheder");
-            Console.WriteLine("5.Opret medlem                                            15.Opret en begivenhed 9.Opret en båd");  
-            Console.WriteLine("6.Opdater medlem                                          16.Opdater en begivenhed 10.Opdater en båd");
-            Console.WriteLine("7.Slet medlem                                             17.Slet en begivenhed 11.Anmelde Reparation/Vedligeholdelse");
+            Console.WriteLine("5.Opret medlem                                            15.Opret en begivenhed ");  
+            Console.WriteLine("6.Opdater medlem                                          16.Opdater en begivenhed ");
+            Console.WriteLine("7.Slet medlem                                             17.Slet en begivenhed");
             Console.WriteLine();
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            Console.Write("Bådene                                                      ");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Bådene                                                    ");
             Console.ResetColor();
             Console.ForegroundColor = ConsoleColor.DarkGreen;
             Console.WriteLine("Blog");
