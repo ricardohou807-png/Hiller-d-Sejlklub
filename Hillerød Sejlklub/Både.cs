@@ -18,7 +18,7 @@ using Hillerød_Sejlklub;
 
     public int ByggeÅr { get; set; }
 
-    public List<VedligeholdelsesLog> reports = new List<VedligeholdelsesLog>();
+    public List<VedligeholdelsesLog> reports { get; set; }
 
     public Både(int id,string boatName,string type,string model,double length,int byggeÅr)
     {

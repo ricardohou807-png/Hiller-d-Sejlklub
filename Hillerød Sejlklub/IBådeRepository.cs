@@ -12,6 +12,6 @@ namespace Hillerød_Sejlklub
         public Både GetById(int id);
 
         List<Både> GetAllBoats();
-
+        public void AddMaintenanceLog(int boatId, VedligeholdelsesLog log);
     }
 }
