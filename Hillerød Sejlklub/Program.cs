@@ -50,6 +50,10 @@ IBegivenhederRepository begivenhederRepository = new BegivenhederRepository();
 begivenhederRepository.AddEvent(new Begivenheder("Sommerfest", "Vi fejrer Sankt Hans", new DateTime(2026, 6, 15, 18, 00, 00), new DateTime(2026, 6, 15, 22, 00, 00), "Hillerød Sejlklub"));
 begivenhederRepository.AddEvent(new Begivenheder("Påskefrokost","Vi hygger os", new DateTime(2026, 4, 5, 13, 00, 00), new DateTime(2026, 4, 5, 18, 00, 00), "Hillerød Sejlklub"));
 
+VedligeholdelsesLog report1 = new VedligeholdelsesLog(1, 101, 1001, new DateTime(2026, 12, 13,18,00,00), "Motor skal skiftes", false, VedligeholdelsesLog.LogType.Reparation);
+VedligeholdelsesLog report2 = new VedligeholdelsesLog(1, 104, 1001, new DateTime(2026, 10, 13, 18, 00, 00), "Båden skal males", false, VedligeholdelsesLog.LogType.Vedligeholdelse);
+bådRepository.AddMaintenanceLog(101, report2);
+bådRepository.AddMaintenanceLog(104, report2);
 
 // MENU
 //***********
