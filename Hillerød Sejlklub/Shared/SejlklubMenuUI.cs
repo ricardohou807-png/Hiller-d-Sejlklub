@@ -140,32 +140,7 @@ namespace Hillerød_Sejlklub.Shared
 
                     case 3:
 
-                        Console.WriteLine("Vores begivenheder er:");
-                        GetAllEvents();
-                        Console.WriteLine("Vil du tilmelde dig til en begivenhed? (ja/nej)");
-                        string answer = Console.ReadLine();
-                        if (answer == "ja")
-                        {
-                            Console.WriteLine("Indtast dit medlemsnummer:");
-                            int memberId = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("Indtast navnet på begivenheden, du vil tilmelde dig:");
-                            string eventName = Console.ReadLine();
-                            _eventRepository.RegisterMemberToEvent(memberId, eventName, _memberRepository);
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine("Tillykke!!, du er tilmeldt!!");
-                            Console.ResetColor();
-                            Begivenheder begivenhed = _eventRepository.GetByName(eventName);
-
-                            foreach (Medlem medlem in begivenhed.Participants)
-                            {
-                                Console.WriteLine($"Deltager for {eventName} er: {medlem.MemberName}");
-                                Console.WriteLine("\nTryk på en tast for at fortsætte...");
-                                Console.ReadKey();
-                                MainMenu();
-
-                            }
-                        }
-                        break;
+                       
 
 
 
@@ -440,7 +415,7 @@ namespace Hillerød_Sejlklub.Shared
                             {
                                 Console.WriteLine("Hvad vil tu gerne anmelde?\n(1) Vedligeholdelse, (2) Reparation");
                                 int report = Convert.ToInt32(Console.ReadLine());
-                                VedligeholdelsesLog.LogType logType;
+                                VedligeholdelsesLog.LogType logType = VedligeholdelsesLog.LogType.Vedligeholdelse;
 
                                 switch (report)
                                 {
@@ -462,7 +437,10 @@ namespace Hillerød_Sejlklub.Shared
                                 {
                                     Console.WriteLine("Beskriv reparationen eller vedligeholdelsen");
                                     string description = Console.ReadLine();
-                                    Console.WriteLine("Det er gemt");
+                                    VedligeholdelsesLog newLog = new VedligeholdelsesLog (1,boatID,loggedInMedlem.MemberId,DateTime.Now, description,false,logType);
+                                    _bådeRepository.AddMaintenanceLog(boatID, newLog);
+                                    Console.WriteLine("Anmeldensen er gemt");
+                                    Console.WriteLine(BoatToUpdate);
                                     Console.WriteLine("Tryk en tast for at fortsætte...");
                                     Console.ReadKey();
 
@@ -477,6 +455,16 @@ namespace Hillerød_Sejlklub.Shared
                                 break;
 
                     case 12:
+                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                        {
+                            Console.WriteLine("Både på værksted:");
+
+                            GetBoatsOnWorkshop();
+
+                            Console.WriteLine("Tryk en tast for at fortsætte...");
+                            Console.ReadKey();
+                        }
+                        break;
 
                     case 13:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
@@ -857,6 +845,25 @@ namespace Hillerød_Sejlklub.Shared
             Console.WriteLine();
             Console.WriteLine();
 
+        }
+
+        public void GetBoatsOnWorkshop()
+        {
+            foreach (Både boat in _bådeRepository.GetAllBoats())
+            {
+                foreach(VedligeholdelsesLog log in boat.reports)
+                {
+                    if (!log.IsResolved && (log.Type == VedligeholdelsesLog.LogType.Reparation || log.Type == VedligeholdelsesLog.LogType.Vedligeholdelse))
+                    {
+                        Console.WriteLine($"Båd: {boat.BoatName}");
+                        Console.WriteLine($"Båd ID : {boat.BoatId}");
+                        Console.WriteLine($"Type: {log.Type}");
+                        Console.WriteLine($"Beskrivelse: {log.Description}");
+                        Console.WriteLine($"Dato: {log.ReportDate}");
+                        Console.WriteLine($"-----------------------");
+                    }
+                }
+            }
         }
     }
 }
