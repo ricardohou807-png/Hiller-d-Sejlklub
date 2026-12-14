@@ -42,7 +42,7 @@ namespace Hillerød_Sejlklub.Shared
             try
             {
                 loggedInMedlem = _memberRepository.GetById(memberId);
-
+                Console.Clear();
 
                 // Admin-login
                 if (loggedInMedlem.Type == Medlem.MemberType.Admin)
@@ -119,11 +119,16 @@ namespace Hillerød_Sejlklub.Shared
                 switch (choice)
                 {
                     case 1:
-
+                        Console.Clear();
                         Console.ForegroundColor = ConsoleColor.Blue;
-                        Console.WriteLine("Her kan du booke en båd:");
+                        Console.WriteLine("Tak fordi at har booke en båd:");
                         Console.ResetColor();
                         _bookingRepository.BookBoat(loggedInMedlem);
+                        Console.ResetColor();
+
+                        Console.WriteLine("\nTryk på en tast for at fortsætte...");
+                        Console.ReadKey(true);
+                        Console.Clear();
                         break;
 
 
