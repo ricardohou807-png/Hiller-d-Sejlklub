@@ -28,7 +28,8 @@ namespace Hillerød_Sejlklub
 
         public override string ToString()
         {
-            return $"BlogNr: {BlogId}\nBlognavn: {BlogName}\nContent: {Content}";
+            return $"BlogNr: {BlogId}\nBlognavn: {BlogName}\nContent: {Content}\n\n";
+            
         }
     }
 
