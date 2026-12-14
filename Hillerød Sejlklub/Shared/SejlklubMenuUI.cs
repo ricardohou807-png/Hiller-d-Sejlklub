@@ -769,8 +769,7 @@ namespace Hillerød_Sejlklub.Shared
             Console.WriteLine("5.Blogs");
             Console.WriteLine("6.Opret blog");
             Console.WriteLine("7.Redigere blog");
-            Console.WriteLine("8.Slet blog");
-            Console.WriteLine("9.Log ud");
+            Console.WriteLine("8.Log ud");
         }
 
         public void ShowAdminMenu()
@@ -800,12 +799,12 @@ namespace Hillerød_Sejlklub.Shared
             Console.WriteLine("8.Vis alle bådene                                         18.Vis alle blogs");
             Console.WriteLine("9.Opret en båd                                            19.Opret blog");
             Console.WriteLine("10.Opdater en båd                                         20.Redigere blog");
-            Console.WriteLine("11.Anmelde reparation/vedligeholdelse                     21.Slet blog");
+            Console.WriteLine("11.Anmelde reparation/vedligeholdelse");                     
             Console.WriteLine("12.Vis bådene på værksted");
             Console.WriteLine("13.Slet en båd");
             Console.WriteLine();
            
-            Console.WriteLine("22.Log ud - vælg ny profil                                23.Luk programmet");
+            Console.WriteLine("21.Log ud - vælg ny profil                                22.Luk programmet");
         }
 
 
