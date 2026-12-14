@@ -140,7 +140,7 @@ namespace Hillerød_Sejlklub.Shared
 
                     case 3:
 
-                       
+
 
 
 
@@ -266,16 +266,50 @@ namespace Hillerød_Sejlklub.Shared
                                     else
                                     {
                                         Console.WriteLine("Ugyldig medlemstype.");
+
                                     }
                                     break;
 
-
-
-
-
+                                default:
+                                    Console.WriteLine($"Ugyldigt valg");
+                                    break;
                             }
+                            
                         }
+                        
+
+
+
+                        else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
+                        {
+
+                            Console.WriteLine("Her kan du oprette en blog\nIndtast blognummer: ");
+                            int blogNr = Convert.ToInt32(Console.ReadLine());
+
+                            Console.WriteLine("Hvad er blogs navnet?: ");
+                            string blogName = Console.ReadLine();
+
+                            Console.WriteLine("Skriv bloggen: ");
+                            string blogContent = Console.ReadLine();
+
+                            Blog blog = new Blog(blogNr, blogName, blogContent);
+
+                            _blogRepository.AddBlog(blog);
+                            Console.WriteLine("Bloggen er oprettet");
+                            Console.WriteLine("\nTryk en tast for at fortsætte...");
+                            Console.ReadKey();
+
+                        }
+
+                    else if (loggedInMedlem.Type == Medlem.MemberType.Medlem)
+                        {
+                            RunUI();
+                        }
+
+
                         break;
+        
+                        
 
                     case 7:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
@@ -289,6 +323,52 @@ namespace Hillerød_Sejlklub.Shared
                             Console.ReadKey();
 
                         }
+                       
+                        else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
+
+                        {
+                            Console.WriteLine("Her kan du redigere indlæggene\nIndtast blogs nummeret: ");
+                            int blogNr = Convert.ToInt32(Console.ReadLine());
+                            Blog blogToUpdate = _blogRepository.GetById(blogNr);
+                            Console.WriteLine("Hvad vil du gerne redigere? (1) Blogsnummer, (2) Blogsnavn, (3) Blogsindhold");
+                            int updateChoice = Convert.ToInt32(Console.ReadLine());
+
+                            switch (updateChoice)
+                            {
+                                case 1:
+                                    Console.WriteLine("Indtast det nye nummer: ");
+                                    int newId = Convert.ToInt32(Console.ReadLine());
+                                    blogToUpdate.BlogId = newId;
+                                    _blogRepository.UpdateBlog(blogToUpdate);
+                                    Console.WriteLine("Bloggen er redigeret");
+                                    Console.WriteLine("\nTryk en tast for fortsætte");
+                                    Console.ReadKey();
+                                    break;
+
+                                case 2:
+                                    Console.WriteLine("Indtast det nye navn");
+                                    string newName = Console.ReadLine();
+                                    blogToUpdate.BlogName = newName;
+                                    _blogRepository.UpdateBlog(blogToUpdate);
+                                    Console.WriteLine("Bloggen er redigeret");
+                                    Console.WriteLine("\nTryk en tast for fortsætte");
+                                    Console.ReadKey();
+                                    break;
+
+                                case 3:
+                                    Console.WriteLine("Skriv det nye indhold");
+                                    string newContent = Console.ReadLine();
+                                    blogToUpdate.Content = newContent;
+                                    _blogRepository.UpdateBlog(blogToUpdate);
+                                    Console.WriteLine("Bloggen er redigeret");
+                                    Console.WriteLine("\nTryk en tast for fortsætte");
+                                    Console.ReadKey();
+                                    break;
+
+                            }
+                        }
+                
+
                         break;
 
                     case 8:
@@ -301,6 +381,13 @@ namespace Hillerød_Sejlklub.Shared
 
                             MainMenu();
                         }
+                        
+                        else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
+
+                        {
+                            RunUI();
+                        }
+
                         break;
 
                     case 9:
@@ -618,7 +705,9 @@ namespace Hillerød_Sejlklub.Shared
                     case 18:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
+                            Console.WriteLine();
                             Console.WriteLine("Her er vores blogs:");
+                            Console.WriteLine();
                             GetAllBlogs();
                             Console.WriteLine("\nTryk på en tast for at fortsætte...");
                             Console.ReadKey();
@@ -652,72 +741,59 @@ namespace Hillerød_Sejlklub.Shared
 
                     case 20:
 
-                        if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                    if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                    {
+                        Console.WriteLine("Her kan du redigere indlæggene\nIndtast blogs nummeret: ");
+                        int blogNr = Convert.ToInt32(Console.ReadLine());
+                        Blog blogToUpdate = _blogRepository.GetById(blogNr);
+                        Console.WriteLine("Hvad vil du gerne redigere? (1) Blogsnummer, (2) Blogsnavn, (3) Blogsindhold");
+                        int updateChoice = Convert.ToInt32(Console.ReadLine());
+
+                        switch (updateChoice)
                         {
-                            Console.WriteLine("Her kan du redigere indlæggene\nIndtast blogs nummeret: ");
-                            int blogNr = Convert.ToInt32(Console.ReadLine());
-                            Blog blogToUpdate = _blogRepository.GetById(blogNr);
-                            Console.WriteLine("Hvad vil du gerne redigere? (1) Blogsnummer, (2) Blogsnavn, (3) Blogsindhold");
-                            int updateChoice = Convert.ToInt32(Console.ReadLine());
+                            case 1:
+                                Console.WriteLine("Indtast det nye nummer: ");
+                                int newId = Convert.ToInt32(Console.ReadLine());
+                                blogToUpdate.BlogId = newId;
+                                _blogRepository.UpdateBlog(blogToUpdate);
+                                Console.WriteLine("Bloggen er redigeret");
+                                Console.WriteLine("\nTryk en tast for fortsætte");
+                                Console.ReadKey();
+                                break;
 
-                            switch (updateChoice)
-                            {
-                                case 1:
-                                    Console.WriteLine("Indtast det nye nummer: ");
-                                    int newId = Convert.ToInt32(Console.ReadLine());
-                                    blogToUpdate.BlogId = newId;
-                                    _blogRepository.UpdateBlog(blogToUpdate);
-                                    Console.WriteLine("Bloggen er redigeret");
-                                    Console.WriteLine("\nTryk en tast for fortsætte");
-                                    Console.ReadKey();
-                                    break;
+                            case 2:
+                                Console.WriteLine("Indtast det nye navn");
+                                string newName = Console.ReadLine();
+                                blogToUpdate.BlogName = newName;
+                                _blogRepository.UpdateBlog(blogToUpdate);
+                                Console.WriteLine("Bloggen er redigeret");
+                                Console.WriteLine("\nTryk en tast for fortsætte");
+                                Console.ReadKey();
+                                break;
 
-                                case 2:
-                                    Console.WriteLine("Indtast det nye navn");
-                                    string newName = Console.ReadLine();
-                                    blogToUpdate.BlogName = newName;
-                                    _blogRepository.UpdateBlog(blogToUpdate);
-                                    Console.WriteLine("Bloggen er redigeret");
-                                    Console.WriteLine("\nTryk en tast for fortsætte");
-                                    Console.ReadKey();
-                                    break;
+                            case 3:
+                                Console.WriteLine("Skriv det nye indhold");
+                                string newContent = Console.ReadLine();
+                                blogToUpdate.Content = newContent;
+                                _blogRepository.UpdateBlog(blogToUpdate);
+                                Console.WriteLine("Bloggen er redigeret");
+                                Console.WriteLine("\nTryk en tast for fortsætte");
+                                Console.ReadKey();
+                                break;
 
-                                case 3:
-                                    Console.WriteLine("Skriv det nye indhold");
-                                    string newContent = Console.ReadLine();
-                                    blogToUpdate.Content = newContent;
-                                    _blogRepository.UpdateBlog(blogToUpdate);
-                                    Console.WriteLine("Bloggen er redigeret");
-                                    Console.WriteLine("\nTryk en tast for fortsætte");
-                                    Console.ReadKey();
-                                    break;
-
-                            }
                         }
+                    }
                         break;
+                    
 
                     case 21:
-
-                        if(loggedInMedlem.Type == Medlem.MemberType.Admin)
-                        {
-                            Console.WriteLine("Her kan du slette en blog.\nIndtast blogsnummer: ");
-                            int blogNr = Convert.ToInt32(Console.ReadLine);
-                            Blog blog = _blogRepository.GetById(blogNr);
-                            _blogRepository.DeleteBlog(blog);
-                            Console.WriteLine("Bloggen er slettet");
-                            Console.WriteLine("Tryk en tast for at fortsætte...");
-                            Console.ReadKey();
-                        }
-                        break;
-
-                    case 22:
-                            if (loggedInMedlem.Type == Medlem.MemberType.Admin)
+                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                             {
                                 RunUI();
                             }
                             break;
 
-                        case 23: // Afslut programmet
+                        case 22: // Afslut programmet
                             Console.Clear();
                             Console.WriteLine("Tak for denne gang!");
                             Environment.Exit(0);
