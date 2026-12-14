@@ -41,7 +41,7 @@ namespace Hillerød_Sejlklub
 
         public void BookBoat(Medlem loggedInMedlem)
         {
-                       
+            Console.Clear();
             int memberId = loggedInMedlem.MemberId;
             Console.WriteLine($"Bookingen oprettes til {loggedInMedlem.MemberName} ({memberId})");
 
@@ -80,10 +80,8 @@ namespace Hillerød_Sejlklub
             }
             
             Console.ForegroundColor = ConsoleColor.Blue;
-            Console.WriteLine("Her kan du booke en båd:");
-            
-
-
+            Console.WriteLine("Tak for at du har booket en båd:");
+       
         }
 
 
