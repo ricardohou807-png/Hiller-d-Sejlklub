@@ -932,7 +932,7 @@ namespace Hillerød_Sejlklub.Shared
         {
             foreach (Både boat in _bådeRepository.GetAllBoats())
             {
-                foreach(VedligeholdelsesLog log in boat.reports)
+                foreach (VedligeholdelsesLog log in boat.reports)
                 {
                     if (!log.IsResolved && (log.Type == VedligeholdelsesLog.LogType.Reparation || log.Type == VedligeholdelsesLog.LogType.Vedligeholdelse))
                     {
