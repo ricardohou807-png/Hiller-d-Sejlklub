@@ -8,10 +8,10 @@ using Hillerød_Sejlklub.Shared;
 //***********
 IBookingRepository bookingRepository =
     new BookingRepositoryDict();
-bookingRepository.addBooking(new Booking(80001, 1001, 101, "København", "12-12-2026 13:50", "12-12-2026 19:00", true, BookingType.));
+bookingRepository.addBooking(new Booking(80001, 1001, 101, "København", "12-12-2026 13:50", "12-12-2026 19:00", true, BookingType.Booking));
 bookingRepository.addBooking(new Booking(80007, 1001, 101, "København", "14-12-2026 13:50", "14-12-2026 19:00", true, BookingType.Booking));
-bookingRepository.addBooking(new Booking(80008, 1001, 101, "København", "16-12-2026 13:50", "16-12-2026 19:00", true, BookingType.BookinBooking));
-bookingRepository.addBooking(new Booking(80006, 1001, 101, "København", "13-12-2026 13:50", "13-12-2026 19:00", true, BookingType.Bookingg));
+bookingRepository.addBooking(new Booking(80008, 1001, 101, "København", "16-12-2026 13:50", "16-12-2026 19:00", true, BookingType.Booking));
+bookingRepository.addBooking(new Booking(80006, 1001, 101, "København", "13-12-2026 13:50", "13-12-2026 19:00", true, BookingType.Booking));
 bookingRepository.addBooking(new Booking(80009, 1001, 101, "København", "19-01-2027 13:50", "12-02-2027 19:00", true, BookingType.Booking));
 bookingRepository.addBooking(new Booking(80010, 9999, 101, "København", "15-12-2026 07:00", "15-01-2027 19:00", true, BookingType.Vedligeholdelse));
 bookingRepository.addBooking(new Booking(80011, 9999, 101, "København", "18-12-2026 10:50", "18-01-2027 19:00", true, BookingType.Reparation));
