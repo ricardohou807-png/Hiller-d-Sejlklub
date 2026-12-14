@@ -940,7 +940,7 @@ namespace Hillerød_Sejlklub.Shared
                         Console.WriteLine($"Båd ID : {boat.BoatId}");
                         Console.WriteLine($"Type: {log.Type}");
                         Console.WriteLine($"Beskrivelse: {log.Description}");
-                        Console.WriteLine($"Dato: {log.ReportDate}");
+                        Console.WriteLine($"Anmeldelsesdato: {log.ReportDate}");
                         Console.WriteLine($"-----------------------");
                     }
                 }
