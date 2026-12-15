@@ -382,7 +382,9 @@ namespace Hillerød_Sejlklub.Shared
                     case 8:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
                         {
-                            Console.WriteLine("Her er vores medlemmer:");
+                            Console.WriteLine();
+                            Console.WriteLine("Her er vores både:");
+                            Console.WriteLine();
                             GetAllBoats();
                             Console.WriteLine("\nTryk på en tast for at fortsætte...");
                             Console.ReadKey();
@@ -535,7 +537,24 @@ namespace Hillerød_Sejlklub.Shared
                                     VedligeholdelsesLog newLog = new VedligeholdelsesLog (1,boatID,loggedInMedlem.MemberId,DateTime.Now, description,false,logType);
                                     _bådeRepository.AddMaintenanceLog(boatID, newLog);
                                     Console.WriteLine("Anmeldensen er gemt");
-                                    Console.WriteLine(BoatToUpdate);
+                                    Console.WriteLine($"Navn: {BoatToUpdate.BoatName}");
+                                    Console.WriteLine($"ID: {BoatToUpdate.BoatId}");
+                                    Console.WriteLine($"Type: {BoatToUpdate.Type}");
+                                    Console.WriteLine($"Model: {BoatToUpdate.Model}");
+                                    Console.WriteLine($"Længde: {BoatToUpdate.Length}");
+                                    Console.WriteLine($"Byggeår: {BoatToUpdate.ByggeÅr}");
+
+                                    // Printer Fejllog med rød farve
+                                    Console.ForegroundColor = ConsoleColor.Red;
+                                    Console.WriteLine("\nFejllog:");
+                                    Console.ResetColor();
+
+                                    // Printer anmeldelserne
+                                    foreach (VedligeholdelsesLog anmeldelse in BoatToUpdate.reports)
+                                    {
+                                        Console.WriteLine(anmeldelse);
+                                    }
+
                                     Console.WriteLine("Tryk en tast for at fortsætte...");
                                     Console.ReadKey();
 
@@ -892,12 +911,39 @@ namespace Hillerød_Sejlklub.Shared
 
         public void GetAllBoats()
         {
-
             foreach (Både boat in _bådeRepository.GetAllBoats())
             {
-                Console.WriteLine(boat);
+                // Printer bådens oplysninger
+                Console.WriteLine($"Navn: {boat.BoatName}");
+                Console.WriteLine($"ID: {boat.BoatId}");
+                Console.WriteLine($"Type: {boat.Type}");
+                Console.WriteLine($"Model: {boat.Model}");
+                Console.WriteLine($"Længde: {boat.Length}");
+                Console.WriteLine($"Byggeår: {boat.ByggeÅr}");
+
+                // Printer Fejllog med rød farve
+                Console.WriteLine();
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Fejllog:");
+               
+                Console.ResetColor();
+
+                // Printer bådens anmeldelser
+                foreach (VedligeholdelsesLog report in boat.reports)
+                {
+                    Console.WriteLine($"Dato: {report.ReportDate:dd-MM-yyyy}");
+                    Console.WriteLine($"Type: {report.Type}");
+                    Console.WriteLine($"Fejl: {report.Description}");
+                    Console.WriteLine($"Løst: {(report.IsResolved ? "Ja" : "Nej")}");
+                    Console.WriteLine();
+                }
+
+            
             }
         }
+
+          
+        
 
         public void GetAllEvents() 
         {

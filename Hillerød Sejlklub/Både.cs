@@ -38,7 +38,7 @@ public class Både
 
         foreach (VedligeholdelsesLog report in reports)
         {
-            result += $"Anmeldelsesdato:{report.ReportDate:dd-MM.yyyy}\n";
+            result += $"Anmeldelsesdato:{report.ReportDate:dd-MM-yyyy}\n";
             result += $"Type:{report.Type}\n";
             result += $"Fejl:{report.Description}\n";
             result += $"Løst:{(report.IsResolved ? "Ja" : "Nej")}\n\n";
