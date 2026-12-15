@@ -10,6 +10,16 @@ namespace Hillerød_Sejlklub
     internal class Bookingreturn
     {
 
+        private readonly IBådeRepository _bådeRepository;
+
+        public Bookingreturn(IBådeRepository bådeRepository)
+        {
+            _bådeRepository = bådeRepository;
+        }
+
+
+        //***
+
         public void Bookingreturnmetode(IBookingRepository bookingRepository)
         { 
         Console.WriteLine("Velkommen hjem");
@@ -47,9 +57,8 @@ namespace Hillerød_Sejlklub
 
         void BookingReturConfirm(Booking booking)
         {
-            //Motor Opdatering af Booking ReturEndTime
+            booking.ReturEndTime = DateTime.Now;
             Console.WriteLine("Tak for i dag.");
-
         }
 
         void BookingReturConfirmVedligehold(int BoatId, int MedlemId)
@@ -57,12 +66,46 @@ namespace Hillerød_Sejlklub
             //Motor opdatering af vedligeholdesLog 
             Console.WriteLine("Beskriv fejl og mangler");
             string? fejlbesk = Console.ReadLine();
-                        
+            
+            if (string.IsNullOrWhiteSpace(fejlbesk))
+            {
+                Console.WriteLine("Fejlbeskrivelse mangler.");
+                return;
+            }
             //BoatID = boatId
             //MemberID = memberId
             //ReportDate = dateTime Now
             //Description = fejlbesk
             //Type = Reparation
-         }
+
+            Både? boat = _bådeRepository.GetById(BoatId);
+
+            if (boat == null)
+            {
+               Console.WriteLine("Båden blev ikke fundet.");
+            }
+
+            int nytLogId = _bådeRepository.GetAllBoats()
+                .SelectMany(boat => boat.reports)
+                .Select(log => log.VedLogId)
+                .DefaultIfEmpty(0)
+                .Max() + 1;
+
+            VedligeholdelsesLog nyFejl = new VedligeholdelsesLog(
+                nytLogId,
+                BoatId,
+                MedlemId,
+                DateTime.Now,
+                fejlbesk,
+                false,
+                VedligeholdelsesLog.LogType.Reparation);
+
+            _bådeRepository.AddMaintenanceLog(BoatId, nyFejl);
+
+            Console.WriteLine("Fejlmeldingen er registreret.");
+        }
+
+     
     }
+ 
 }

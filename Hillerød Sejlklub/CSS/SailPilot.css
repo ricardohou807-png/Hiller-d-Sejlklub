@@ -79,7 +79,7 @@ footer {
 
 .menupunkt {
     display: block;
-    max-width: 10rem;
+    max-width: 12rem;
     padding: 0.5rem 0.5rem;
     margin: 0.20rem 0;
     border: 1px solid #00869A;
@@ -88,9 +88,9 @@ footer {
     background-color: white;
     transition: 0.2s;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: normal;
-    line-height: 1.3;
+    line-height: 1
 }
 
         .menupunkt:hover {
@@ -230,3 +230,314 @@ body > main.arbejdsomraade:has(> .formular) {
             .arbejdsomraade > .formular .knap-primaer:hover {
                 background: #006C7B;
             }
+
+
+/* Kun forsiden har main.historier direkte under body.
+   Menuens tre overskrifter og ti punkter optager 13 rækker.
+   Den sidste række med 1fr giver plads til resten af historierne. */
+body:has(> main.historier) {
+    display: grid;
+    grid-template-columns: calc(13rem + 2px) minmax(0, 1fr);
+    grid-template-rows: auto repeat(13, max-content) 1fr;
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: start;
+}
+
+    body:has(> main.historier) > :is(header, footer) {
+        grid-column: 1 / -1;
+    }
+
+    body:has(> main.historier) > :is(h2, .menupunkt) {
+        grid-column: 1;
+    }
+
+    body:has(> main.historier) > h2 {
+        display: flex;
+        align-items: center;
+        gap: .42rem;
+    }
+
+        body:has(> main.historier) > h2 img {
+            width: 1.45rem;
+            height: 1.45rem;
+        }
+
+/* Start ved siden af SEJLADS, lige under sidehovedet. */
+body > main.historier {
+    grid-column: 2;
+    grid-row: 2 / -1;
+    margin: .8rem 0 .45rem;
+    min-width: 0;
+    container-type: inline-size;
+    /* Placér sommerfest og påskefrokost ved siden af hinanden. */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2vw, 2rem);
+}
+
+/* Hold logoet inden for sidehovedet, så det ikke dækker billederne. */
+body:has(> main.historier) header .logo {
+    position: static;
+    width: min(14.5rem, 340px, 100%);
+    margin-block: -.28rem -1.05rem;
+    clip-path: inset(0 0 14% 0);
+}
+
+.historier h2 {
+    margin: .4rem 0;
+    font: bold clamp(1.65rem, 3.1cqi, 2rem)/1.14 Georgia, "Liberation Serif", serif;
+    letter-spacing: -.025em;
+    color: #082640;
+    text-wrap: balance;
+}
+
+.historier p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.46;
+    color: #243d50;
+    overflow-wrap: anywhere;
+}
+
+.historier .begivenhed p:last-child {
+    text-wrap: balance;
+}
+
+.historier .eventfoto {
+    display: block;
+    width: 100%;
+    height: clamp(max(11rem, 17cqi), 23cqi, max(14rem, 20cqi));
+    object-fit: cover;
+    object-position: 50% 46%;
+    border-radius: .65rem;
+}
+
+.historier .tidspunkt {
+    display: flex;
+    align-items: center;
+    gap: .35rem 1.15rem;
+    flex-wrap: wrap;
+    margin: .8rem 0 .42rem;
+    font-size: .9rem;
+    font-weight: bold;
+    line-height: 1.35;
+    color: #0b3151;
+}
+
+    .historier .tidspunkt > * {
+        white-space: nowrap;
+    }
+
+/* Små kalender- og urikoner, der kan bruges uden ekstra billedfiler. */
+.historier .dato::before, .historier .tid::before {
+    content: "";
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    margin-right: .42em;
+    vertical-align: -.2em;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.historier .dato::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007880' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' rx='2' width='18' height='16'/%3E%3Cpath d='M8 3v4m8-4v4M3 10h18M8 14h2m4 0h2m-8 3h2'/%3E%3C/svg%3E");
+}
+
+.historier .tid::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23007880' stroke-width='2' fill='none' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 6.5V12l4 2.5'/%3E%3C/svg%3E");
+}
+
+/* 3. Fra første til sidste gitterlinje. Denne historie bruger hele bredden. */
+.historier .klubnyt {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    background-color: #082640;
+    border-radius: .65rem;
+    overflow: hidden;
+}
+
+.historier .nyhedstekst {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.35rem clamp(1.2rem, 3cqi, 2.5rem) 2.15rem;
+}
+
+    .historier .nyhedstekst::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 1.7rem;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 16 C125 -14 200 68 345 38 S514 15 600 39 V60 H0Z' fill='%230a3451'/%3E%3Cpath d='M0 45 C175 88 284 5 425 35 S552 65 600 41 V60 H0Z' fill='%230d4c63'/%3E%3Cpath d='M0 35 C127 67 212 13 343 32 S509 73 600 25' stroke='%23e2bb70' stroke-width='2' fill='none'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+    }
+
+.historier .klubnyt h2 {
+    color: white;
+    margin: .45rem 0 .65rem;
+}
+
+.historier .klubnyt p {
+    color: #f5fafc;
+}
+
+.historier .klubnyt .kategori {
+    color: #e2bb70;
+    font-size: .85rem;
+    letter-spacing: .14em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.historier .kategori::before {
+    content: "";
+    display: inline-block;
+    width: 2rem;
+    height: 2px;
+    margin-right: .65rem;
+    vertical-align: middle;
+    background: currentColor;
+}
+
+.historier .klubnyt > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: 45% 50%;
+}
+
+/* Giv også klubnyheden plads på en bred skærm med begrænset højde. */
+@media (min-aspect-ratio: 5/3) {
+    body > main.historier {
+        row-gap: 1.1rem;
+    }
+
+    @container (min-width: 48rem) {
+        .historier .eventfoto {
+            height: clamp(17cqi, 27vh, 23cqi);
+            object-position: 50% 40%;
+        }
+
+        .historier .tidspunkt {
+            margin-top: .6rem;
+        }
+
+        .historier .klubnyt {
+            min-height: clamp(17.5cqi, 26vh, 25cqi);
+        }
+
+            .historier .klubnyt > img {
+                height: 0;
+                min-height: 100%;
+            }
+
+        .historier .nyhedstekst {
+            padding-block: 1rem 1.75rem;
+        }
+    }
+}
+
+/* På en smal skærm bliver der plads til én historie pr. række. */
+@container (max-width: 42rem) {
+    .historier > article {
+        grid-column: 1 / -1;
+    }
+
+    .historier .eventfoto {
+        height: auto;
+        aspect-ratio: 1.55;
+    }
+
+    .historier .begivenhed p:last-child {
+        text-wrap: pretty;
+    }
+
+    .historier .klubnyt {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+        .historier .klubnyt > img {
+            grid-row: 1;
+            height: auto;
+            min-height: 0;
+        }
+
+    .historier .tidspunkt {
+        gap: .25rem .8rem;
+        font-size: .875rem;
+    }
+}
+
+/* Under 56rem bruges to rækker i sidehovedet. */
+@media (max-width: 56rem) {
+    body:has(> main.historier) {
+        padding: .65rem 1rem 0;
+    }
+
+        body:has(> main.historier) header {
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: .6rem;
+        }
+
+        body:has(> main.historier) .klubnavn h1 {
+            font-size: clamp(1.25rem, 4.5vw, 2rem);
+        }
+
+        body:has(> main.historier) .klubnavn h4 {
+            font-size: .9rem;
+            line-height: 1.25;
+        }
+
+        body:has(> main.historier) header .logo {
+            width: min(32vw, 12rem);
+            margin: 0;
+            clip-path: none;
+        }
+
+        body:has(> main.historier) .topmenu {
+            grid-row: 2;
+            grid-column: 1 / -1;
+            flex-wrap: wrap;
+            gap: .3rem 1.4rem;
+        }
+
+        body:has(> main.historier) footer {
+            white-space: normal;
+            gap: .2rem .75rem;
+        }
+}
+
+/* På telefon vises historierne først og de eksisterende genveje bagefter. */
+@media (max-width: 40rem) {
+    body:has(> main.historier) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        grid-auto-rows: auto;
+    }
+
+    body > main.historier {
+        grid-column: 1;
+        grid-row: 2;
+        margin-bottom: 1rem;
+    }
+
+    body:has(> main.historier) > .menupunkt {
+        max-width: none;
+        line-height: 1.35;
+    }
+
+    body:has(> main.historier) > header {
+        grid-row: 1;
+    }
+
+    body:has(> main.historier) footer {
+        flex-direction: column;
+        align-items: center;
+    }
+}

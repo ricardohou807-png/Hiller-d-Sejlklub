@@ -1,0 +1,118 @@
+```mermaid
+%%{init: {'class': {'padding': 20}, 'flowchart': {'nodeSpacing': 80, 'rankSpacing': 100}}}%%
+classDiagram
+%%{init: {'themeCSS': '.cardinality text { font-size: 14px !important; }'}}%%
+%% Change to TB for top-to-bottom layout
+direction LR
+
+class Medlem {
+    +MemberId: int
+    +MemberName: string
+    +Phone: string
+    +Type: MemberType
+    +ToString() string
+}
+
+class MedlemRepositoryDict {
+    +members: Dictionary~int, Medlem~
+    +GetAllMembers() Dictionary~int, Medlem~
+    +AddMember(member: Medlem)
+    +DeleteMember(member: Medlem)
+    +UpdateMember(updateMember: Medlem)
+    +GetById(id: int) Medlem
+}
+
+class IMedlemRepository {
+    <<interface>>
+    +GetAllMembers() Dictionary~int, Medlem~
+    +AddMember(member: Medlem)
+    +DeleteMember(member: Medlem)
+    +UpdateMember(member: Medlem)
+    +GetById(id: int) Medlem
+}
+
+class MemberType {
+    <<enumeration>>
+    Admin
+    Bestyrelse
+    Medlem
+}
+
+class Begivenheder {
+    +EventName: string
+    +Description: string
+    +StartTime: DateTime
+    +EndTime: DateTime
+    +Location: string
+    +Participants: List~Medlem~
+    +ToString() string
+}
+
+class Blog {
+    +BlogId: int
+    +BlogName: string
+    +Content: string
+    +ToString() string
+}
+
+class IBlogRepository {
+    <<interface>>
+    +GetAllBlogs() Dictionary~int, Blog~
+    +AddBlog(blog: Blog)
+    +DeleteBlog(blog: Blog)
+    +UpdateBlog(updateblog: Blog)
+    +GetById(id: int) Blog
+}
+
+class BookingType {
+    <<enumeration>>
+    Booking
+    Vedligeholdelse
+    Reparation
+}
+
+class Booking {
+    +BookingId: int
+    +MedlemId: int
+    +BoatId: int
+    +Havn: string
+    +BookingStartTime: DateTime
+    +BookingEndTime: DateTime?
+    +ReturEndTime: DateTime?
+    +Activebooking: bool
+    +BookingKategori: BookingType
+    +ToString() string
+}
+
+class Baade["Både"] {
+    +BoatId: int
+    +BoatName: string
+    +Type: string
+    +Model: string
+    +Length: double
+    +ByggeÅr: int
+    +reports: List~VedligeholdelsesLog~
+    +ToString() string
+}
+
+
+IMedlemRepository <|.. MedlemRepositoryDict : implements
+Medlem "1" --> "1" MemberType : Type
+MedlemRepositoryDict "1" --> "1" Medlem : GetById()
+IMedlemRepository "1" --> "1" Medlem : GetById()
+Begivenheder "1" -- "N" Medlem : Participants
+IBlogRepository "1" --> "1" Blog : GetById()
+Booking "1" --> "1" BookingType : BookingKategori
+Booking "N" --> "1" Baade : BoatId
+
+style Medlem fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style MemberType fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Blog fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Baade fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style MedlemRepositoryDict fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IMedlemRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Begivenheder fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IBlogRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style BookingType fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Booking fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+```

@@ -136,7 +136,7 @@ namespace Hillerød_Sejlklub.Shared
                         //  Console.WriteLine("Her er alle bådene:");
                         //  GetAllBoats();
                         //    
-
+                        Console.Clear();
                         Console.WriteLine("Både der sejler med forventet ankomst:");
                         Getactiveboat();
                         Console.WriteLine("\nTryk en tast for at fortsætte...");
@@ -145,11 +145,16 @@ namespace Hillerød_Sejlklub.Shared
 
                     case 3:
 
+                        // Ankomst
+                        Console.Clear();
+                        Bookingreturn hjemkomst = new Bookingreturn(_bådeRepository);
 
+                        hjemkomst.Bookingreturnmetode(_bookingRepository);
 
+                        Console.WriteLine("\nTryk en tast for at fortsætte...");
+                        Console.ReadKey();
 
-
-
+                        break;
 
                     case 4:
 
@@ -190,9 +195,7 @@ namespace Hillerød_Sejlklub.Shared
                                     MainMenu();
 
                                 }
-
                             }
-
                         }
                         break;
 

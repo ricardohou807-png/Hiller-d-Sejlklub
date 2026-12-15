@@ -21,22 +21,16 @@ bookingRepository.addBooking(new Booking(80003, 1001, 103, "København", "07-12-
 bookingRepository.addBooking(new Booking(80004, 9999, 104, "København", "07-12-2026 10:50", "27-01-2027 19:00", true, BookingType.Vedligeholdelse));
 bookingRepository.addBooking(new Booking(80005, 9999, 105, "København", "07-12-2026 10:50", "19-12-2026 19:00", true, BookingType.Reparation));
 
-//booking1.Getactiveboat("Havfruen");
-//booking1.Getactiveboat("Havdamen");
-//booking1.Getactiveboat("Havpersonen");
-
-//<<<<<<< HEAD
-//=======
 
 IBlogRepository blogRepository = new BlogRepository();
 blogRepository.AddBlog(new Blog(1,"Sommerfest", "Vi holder sommerfest den 15. juni kl. 18:00. Kom og vær med til en aften fyldt med sjov og hygge!"));
+
 
 IMedlemRepository medlemRepository = new MedlemRepositoryDict();
 medlemRepository.AddMember(new Medlem(1001, "Jens Jensen", "23456272", Medlem.MemberType.Admin));
 medlemRepository.AddMember(new Medlem(1002,"Stine Hansen", "23456272", Medlem.MemberType.Bestyrelse));
 medlemRepository.AddMember(new Medlem(1003, "Torben Sørensen", "23563482", Medlem.MemberType.Medlem));
 medlemRepository.AddMember(new Medlem(1004, "Lars Kjærgaard", "35634821", Medlem.MemberType.Medlem));
-
 
 
 IBådeRepository bådRepository = new BådeRepositoryList();
@@ -46,14 +40,18 @@ bådRepository.AddBoat(new Både(103, "Havpersonen", "5.5", "Sejlbåd", 1.50, 20
 bådRepository.AddBoat(new Både(104, "Perle", "6.0", "Motorbåd", 1.50, 2025));
 bådRepository.AddBoat(new Både(105, "Havstrygeren", "6.0", "Sejlbåd", 1.50, 2025));
 
+
 IBegivenhederRepository begivenhederRepository = new BegivenhederRepository();
 begivenhederRepository.AddEvent(new Begivenheder("Sommerfest", "Vi fejrer Sankt Hans", new DateTime(2026, 6, 15, 18, 00, 00), new DateTime(2026, 6, 15, 22, 00, 00), "Hillerød Sejlklub"));
 begivenhederRepository.AddEvent(new Begivenheder("Påskefrokost","Vi hygger os", new DateTime(2026, 4, 5, 13, 00, 00), new DateTime(2026, 4, 5, 18, 00, 00), "Hillerød Sejlklub"));
 
+
 VedligeholdelsesLog report1 = new VedligeholdelsesLog(1, 101, 1001, new DateTime(2026, 12, 13,18,00,00), "Motor skal skiftes", false, VedligeholdelsesLog.LogType.Reparation);
-VedligeholdelsesLog report2 = new VedligeholdelsesLog(1, 104, 1001, new DateTime(2026, 10, 13, 18, 00, 00), "Båden skal males", false, VedligeholdelsesLog.LogType.Vedligeholdelse);
-bådRepository.AddMaintenanceLog(101, report2);
+VedligeholdelsesLog report2 = new VedligeholdelsesLog(2, 104, 1001, new DateTime(2026, 10, 13, 18, 00, 00), "Båden skal males", false, VedligeholdelsesLog.LogType.Vedligeholdelse);
+bådRepository.AddMaintenanceLog(101, report1);
 bådRepository.AddMaintenanceLog(104, report2);
+
+
 
 // MENU
 //***********
