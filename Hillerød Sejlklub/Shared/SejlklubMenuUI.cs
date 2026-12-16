@@ -175,6 +175,9 @@ namespace Hillerød_Sejlklub.Shared
                             GetAllEvents();
                             Console.WriteLine("Vil du tilmelde dig til en begivenhed? (ja/nej)");
                             string answer2 = Console.ReadLine();
+
+
+
                             if (answer2 == "ja")
                             {
                                 Console.WriteLine("Indtast dit medlemsnummer:");
@@ -195,10 +198,18 @@ namespace Hillerød_Sejlklub.Shared
                                     MainMenu();
 
                                 }
+
+                            }
+
+
+                            else if (answer2 == "nej")
+                            {
+                                Console.WriteLine("Tak for svar, vi ses næste gang");
                             }
                         }
-                        break;
-
+                
+                         break;
+            
 
                     case 5:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
