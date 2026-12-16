@@ -659,7 +659,7 @@ namespace Hillerød_Sejlklub.Shared
 
                             catch(ArgumentException)
                             {
-                    Console.WriteLine("Jeg forstår ikke dit svar. Skriv ja eller nej.Tryk 4 igen..");
+                    Console.WriteLine("Jeg forstår ikke dit svar. Skriv ja eller nej.Tryk 14 igen..");
                     Console.WriteLine();
                 }
                 break;
