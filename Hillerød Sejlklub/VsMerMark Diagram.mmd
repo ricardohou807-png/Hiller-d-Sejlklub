@@ -1,9 +1,70 @@
 ```mermaid
-%%{init: {'class': {'padding': 20}, 'flowchart': {'nodeSpacing': 80, 'rankSpacing': 100}}}%%
+%%{init: {'class': {'padding': 20}, 'themeCSS': '.cardinality text { font-size: 14px !important; }'}}%%
 classDiagram
-%%{init: {'themeCSS': '.cardinality text { font-size: 14px !important; }'}}%%
 %% Change to TB for top-to-bottom layout
 direction LR
+
+class Forening {
+    +Foreningsnavn: string
+    +Adr: string
+    +Mail: string
+    +Web: string
+}
+
+class SejlklubMenuUI {
+    -_bookingService: BookingService
+    -_baadeRepository: IBaadeRepository
+    -_eventRepository: IBegivenhederRepository
+    -_memberRepository: IMedlemRepository
+    -_bookingRepository: IBookingRepository
+    -_blogRepository: IBlogRepository
+    -loggedInMedlem: Medlem
+    +RunUI()
+    +MainMenu()
+    +ShowMemberMenu()
+    +ShowBestyrelseMenu()
+    +ShowAdminMenu()
+    +GetAllMembers()
+    +GetAllBoats()
+    +GetAllEvents()
+    +GetAllBlogs()
+    +Getactiveboat()
+    +GetBoatsOnWorkshop()
+}
+
+class BookingService {
+}
+
+class IBaadeRepository {
+    <<interface>>
+}
+
+class IBegivenhederRepository {
+    <<interface>>
+}
+
+class IBookingRepository {
+    <<interface>>
+}
+
+class LogType {
+    <<enumeration>>
+    Vedligeholdelse
+    Reparation
+}
+
+class VedligeholdelsesLog {
+    +VedLogId: int 
+    +BoatId: int
+    +MemberId: int
+    +ReportDate: DateTime
+    +Description: string
+    +IsResolved: bool
+    +type: LogType
+    +ToString() string
+}
+
+
 
 class Medlem {
     +MemberId: int
@@ -80,7 +141,7 @@ class Booking {
     +BookingEndTime: DateTime?
     +ReturEndTime: DateTime?
     +Activebooking: bool
-    +BookingKategori: BookingType
+    +Type: BookingType
     +ToString() string
 }
 
@@ -90,21 +151,42 @@ class Baade["Både"] {
     +Type: string
     +Model: string
     +Length: double
-    +ByggeÅr: int
+    +ByggeAar: int
     +reports: List~VedligeholdelsesLog~
     +ToString() string
 }
 
-
+%% Realisering (interface) - stiplet linje, hul trekant
 IMedlemRepository <|.. MedlemRepositoryDict : implements
-Medlem "1" --> "1" MemberType : Type
-MedlemRepositoryDict "1" --> "1" Medlem : GetById()
-IMedlemRepository "1" --> "1" Medlem : GetById()
-Begivenheder "1" -- "N" Medlem : Participants
-IBlogRepository "1" --> "1" Blog : GetById()
-Booking "1" --> "1" BookingType : BookingKategori
-Booking "N" --> "1" Baade : BoatId
 
+%% Aggregering (List / Dictionary) - hul rude ved ejeren
+Begivenheder "1" o-- "N" Medlem : Participants
+MedlemRepositoryDict "1" o-- "N" Medlem : members
+Baade "1" o-- "N" VedligeholdelsesLog : reports
+
+%% Association (objekt-objekt) - almindelig linje
+SejlklubMenuUI "1" --> "1" IMedlemRepository : _memberRepository
+SejlklubMenuUI "1" --> "1" IBlogRepository : _blogRepository
+SejlklubMenuUI "1" --> "1" Medlem : loggedInMedlem
+SejlklubMenuUI "1" --> "1" BookingService : _bookingService
+SejlklubMenuUI "1" --> "1" IBaadeRepository : _baadeRepository
+SejlklubMenuUI "1" --> "1" IBegivenhederRepository : _eventRepository
+SejlklubMenuUI "1" --> "1" IBookingRepository : _bookingRepository
+Medlem "1" --> "1" MemberType : Type
+Booking "1" --> "1" BookingType : BookingKategori
+Booking "N" --> "1" Medlem : MedlemId
+Booking "N" --> "1" Baade : BoatId
+VedligeholdelsesLog "0" --> "1" LogType : Type
+IMedlemRepository "1" --> "1" Medlem : GetById()
+IBlogRepository "1" --> "1" Blog : GetById()
+
+style Forening fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style SejlklubMenuUI fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style BookingService fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IBaadeRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IBegivenhederRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IBookingRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style VedligeholdelsesLog fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style Medlem fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style MemberType fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style Blog fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000

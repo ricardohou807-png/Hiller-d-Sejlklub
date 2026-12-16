@@ -1,0 +1,125 @@
+```mermaid
+%%{init: {'class': {'padding': 20}, 'themeCSS': '.cardinality text { font-size: 14px !important; }'}}%%
+classDiagram
+%% Change to TB for top-to-bottom layout
+direction LR
+
+class Medlem {
+    +MemberId: int
+    +MemberName: string
+    +Phone: string
+    +Type: MemberType
+    +ToString() string
+}
+
+class MedlemRepositoryDict {
+    +members: Dictionary~int, Medlem~
+    +GetAllMembers() Dictionary~int, Medlem~
+    +AddMember(member: Medlem)
+    +DeleteMember(member: Medlem)
+    +UpdateMember(updateMember: Medlem)
+    +GetById(id: int) Medlem
+}
+
+class IMedlemRepository {
+    <<interface>>
+    +GetAllMembers() Dictionary~int, Medlem~
+    +AddMember(member: Medlem)
+    +DeleteMember(member: Medlem)
+    +UpdateMember(member: Medlem)
+    +GetById(id: int) Medlem
+}
+
+class MemberType {
+    <<enumeration>>
+    Admin
+    Bestyrelse
+    Medlem
+}
+
+class Begivenheder {
+    +EventName: string
+    +Description: string
+    +StartTime: DateTime
+    +EndTime: DateTime
+    +Location: string
+    +Participants: List~Medlem~
+    +ToString() string
+}
+
+class Blog {
+    +BlogId: int
+    +BlogName: string
+    +Content: string
+    +ToString() string
+}
+
+class IBlogRepository {
+    <<interface>>
+    +GetAllBlogs() Dictionary~int, Blog~
+    +AddBlog(blog: Blog)
+    +DeleteBlog(blog: Blog)
+    +UpdateBlog(updateblog: Blog)
+    +GetById(id: int) Blog
+}
+
+class BookingType {
+    <<enumeration>>
+    Booking
+    Vedligeholdelse
+    Reparation
+}
+
+class Booking {
+    +BookingId: int
+    +MedlemId: int
+    +BoatId: int
+    +Havn: string
+    +BookingStartTime: DateTime
+    +BookingEndTime: DateTime?
+    +ReturEndTime: DateTime?
+    +Activebooking: bool
+    +BookingKategori: BookingType
+    +ToString() string
+}
+
+class Baade["Både"] {
+    +BoatId: int
+    +BoatName: string
+    +Type: string
+    +Model: string
+    +Length: double
+    +ByggeAar: int
+    +reports: List~VedligeholdelsesLog~
+    +ToString() string
+}
+
+%% Realisering (interface) - stiplet linje, hul trekant
+IMedlemRepository <|.. MedlemRepositoryDict : implements
+
+%% Aggregering (List / Dictionary) - hul rude ved ejeren
+Begivenheder "1" o-- "N" Medlem : Participants
+MedlemRepositoryDict "1" o-- "N" Medlem : members
+
+%% Association (objekt-objekt) - almindelig linje
+Medlem "1" --> "1" MemberType : Type
+Booking "1" --> "1" BookingType : BookingKategori
+Booking "N" --> "1" Medlem : MedlemId
+Booking "N" --> "1" Baade : BoatId
+IMedlemRepository "1" --> "1" Medlem : GetById()
+IBlogRepository "1" --> "1" Blog : GetById()
+
+%% Nedarvning (Base <|-- Afledt) - bruges ikke endnu
+%% Baade "1" o-- "N" VedligeholdelsesLog : reports
+
+style Medlem fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style MemberType fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Blog fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Baade fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style MedlemRepositoryDict fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IMedlemRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Begivenheder fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IBlogRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style BookingType fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Booking fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+```
