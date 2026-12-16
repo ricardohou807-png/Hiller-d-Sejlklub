@@ -2,15 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-public enum LogType
 
-{
-    Vedligeholdelse,
-    Reparation,
-    DriftsKlar
-
-}
-public class VedligeholdelsesLog
+    public class VedligeholdelsesLog
     {
         public int VedLogId { get; set; }
         public int BoatID { get; set; }
@@ -39,7 +32,14 @@ public class VedligeholdelsesLog
 
 
 
-       
+        public enum LogType
+
+        {
+            Vedligeholdelse,
+            Reparation,
+            DriftsKlar
+
+        }
             
         }
     
