@@ -4,6 +4,88 @@ classDiagram
 %% Change to TB for top-to-bottom layout
 direction LR
 
+class Forening {
+    +Foreningsnavn: string
+    +Adr: string
+    +Mail: string
+    +Web: string
+}
+
+class SejlklubMenuUI {
+    -_bookingService: BookingService
+    -_baadeRepository: IBaadeRepository
+    -_eventRepository: IBegivenhederRepository
+    -_memberRepository: IMedlemRepository
+    -_bookingRepository: IBookingRepository
+    -_blogRepository: IBlogRepository
+    -loggedInMedlem: Medlem
+    +RunUI()
+    +MainMenu()
+    +ShowMemberMenu()
+    +ShowBestyrelseMenu()
+    +ShowAdminMenu()
+    +GetAllMembers()
+    +GetAllBoats()
+    +GetAllEvents()
+    +GetAllBlogs()
+    +Getactiveboat()
+    +GetBoatsOnWorkshop()
+}
+
+class BookingService {
+    +GetActiveUsers(currentTime: DateTime)
+}
+
+class IBaadeRepository {
+    <<interface>>
+    +AddBoat(boat: Baade)
+    +DeleteBoat(boat: Baade)
+    +UpdateBoat(updatedBoat: Baade)
+    +GetById(id: int) Baade
+    +GetAllBoats() List~Baade~
+    +AddMaintenanceLog(boatId: int, log: VedligeholdelsesLog)
+}
+
+class IBegivenhederRepository {
+    <<interface>>
+    +AddEvent(celebration: Begivenheder)
+    +DeleteEvent(celebration: Begivenheder)
+    +UpdateEvent(updatedEvent: Begivenheder)
+    +GetById(id: int) Begivenheder
+    +GetByName(name: string) Begivenheder
+    +RegisterMemberToEvent(memberId: int, eventName: string, memberRepository: IMedlemRepository)
+    +GetParticipants(eventId: string) List~Medlem~
+    +GetAllEvents() List~Begivenheder~
+}
+
+class IBookingRepository {
+    <<interface>>
+    +addBooking(Booking: Booking)
+    +deactivebooking(Booking: Booking)
+    +getbyID(BookingID: int) Booking?
+    +ReturnBoat(BookingId: int)
+    +BookBoat(loggedInMedlem: Medlem)
+    +Getactiveboat() List~Booking~
+    +GetBookings() List~Booking~
+}
+
+class LogType {
+    <<enumeration>>
+    Vedligeholdelse
+    Reparation
+}
+
+class VedligeholdelsesLog {
+    +VedLogId: int
+    +BoatId: int
+    +MemberId: int
+    +ReportDate: DateTime
+    +Description: string
+    +IsResolved: bool
+    +type: LogType
+    +ToString() string
+}
+
 class Medlem {
     +MemberId: int
     +MemberName: string
@@ -83,6 +165,27 @@ class Booking {
     +ToString() string
 }
 
+
+class Bookingreturn {
+    -_baadeRepository: IBaadeRepository
+    +Bookingreturn(baadeRepository: IBaadeRepository)
+    +Bookingreturnmetode(bookingRepository: IBookingRepository)
+    -BookingReturConfirm(booking: Booking)
+    -BookingReturConfirmVedligehold(BoatId: int, MedlemId: int)
+}
+
+class BookingRepositoryDict {
+    -bookings: Dictionary~int, Booking~
+    +Getactiveboat() List~Booking~
+    +BookBoat(loggedInMedlem: Medlem)
+    +addBooking(booking: Booking)
+    +GetBookings() List~Booking~
+    +deactivebooking(booking: Booking)
+    +getbyID(BookingId: int) Booking?
+    +ReturnBoat(BookingId: int)
+}
+
+
 class Baade["Både"] {
     +BoatId: int
     +BoatName: string
@@ -94,24 +197,61 @@ class Baade["Både"] {
     +ToString() string
 }
 
+class BaadeRepositoryList["BådeRepositoryList"] {
+    +boats: List~Baade~
+    +GetAllBoats() List~Baade~
+    +AddBoat(boat: Baade)
+    +DeleteBoat(boat: Baade)
+    +UpdateBoat(updatedBoat: Baade)
+    +GetById(id: int) Baade
+    +AddMaintenanceLog(boatId: int, log: VedligeholdelsesLog)
+}
+
+
 %% Realisering (interface) - stiplet linje, hul trekant
 IMedlemRepository <|.. MedlemRepositoryDict : implements
 
 %% Aggregering (List / Dictionary) - hul rude ved ejeren
 Begivenheder "1" o-- "N" Medlem : Participants
 MedlemRepositoryDict "1" o-- "N" Medlem : members
+Baade "1" o-- "N" VedligeholdelsesLog : reports
 
 %% Association (objekt-objekt) - almindelig linje
+SejlklubMenuUI "1" --> "1" IMedlemRepository : _memberRepository
+SejlklubMenuUI "1" --> "1" IBlogRepository : _blogRepository
+SejlklubMenuUI "1" --> "1" Medlem : loggedInMedlem
+SejlklubMenuUI "1" --> "1" BookingService : _bookingService
+SejlklubMenuUI "1" --> "1" IBaadeRepository : _baadeRepository
+SejlklubMenuUI "1" --> "1" IBegivenhederRepository : _eventRepository
+SejlklubMenuUI "1" --> "1" IBookingRepository : _bookingRepository
+VedligeholdelsesLog "1" --> "1" LogType : type
+VedligeholdelsesLog "N" --> "1" Medlem : MemberId
 Medlem "1" --> "1" MemberType : Type
 Booking "1" --> "1" BookingType : BookingKategori
 Booking "N" --> "1" Medlem : MedlemId
 Booking "N" --> "1" Baade : BoatId
+IBookingRepository <|.. BookingRepositoryDict : implements
+BookingRepositoryDict "1" o-- "N" Booking : bookings
+Bookingreturn "1" --> "1" IBaadeRepository : _baadeRepository
+Bookingreturn ..> IBookingRepository : Bookingreturnmetode()
+Bookingreturn ..> VedligeholdelsesLog : opretter
+IBaadeRepository <|.. BaadeRepositoryList : implements
+BaadeRepositoryList "1" o-- "N" Baade : boats
+IBookingRepository "1" --> "1" Booking : getbyID()
+IBegivenhederRepository "1" --> "1" Begivenheder : GetById()
+IBegivenhederRepository ..> IMedlemRepository : RegisterMemberToEvent()
+IBaadeRepository "1" --> "1" Baade : GetById()
 IMedlemRepository "1" --> "1" Medlem : GetById()
 IBlogRepository "1" --> "1" Blog : GetById()
 
-%% Nedarvning (Base <|-- Afledt) - bruges ikke endnu
-%% Baade "1" o-- "N" VedligeholdelsesLog : reports
-
+style Forening fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style SejlklubMenuUI fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style BookingService fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IBaadeRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IBegivenhederRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style IBookingRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style LogType fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style VedligeholdelsesLog fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style Medlem fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style MemberType fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style Blog fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
@@ -122,4 +262,7 @@ style Begivenheder fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style IBlogRepository fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style BookingType fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 style Booking fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style BookingRepositoryDict fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style Bookingreturn fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
+style BaadeRepositoryList fill:#d4eddaB3,stroke:#c3e6cbB3,color:#000000
 ```
