@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -177,7 +178,7 @@ namespace Hillerød_Sejlklub.Shared
                             string answer2 = Console.ReadLine();
 
 
-
+  try { 
                             if (answer2 == "ja")
                             {
                                 Console.WriteLine("Indtast dit medlemsnummer:");
@@ -204,12 +205,23 @@ namespace Hillerød_Sejlklub.Shared
 
                             else if (answer2 == "nej")
                             {
-                                Console.WriteLine("Tak for svar, vi ses næste gang");
+                                Console.WriteLine("Tak for svar, vi ses næste gang!!!");
+                                Console.WriteLine();
+                            }
+                                else
+                                {
+                                    throw new ArgumentException();
+                                }
+                            }
+
+                            catch(ArgumentException)
+                            {
+                                 Console.WriteLine("Jeg forstår ikke dit svar. Skriv ja eller nej.Tryk 4 igen..");
+                                 Console.WriteLine();
                             }
                         }
-                
-                         break;
-            
+                        break;
+
 
                     case 5:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
@@ -293,9 +305,9 @@ namespace Hillerød_Sejlklub.Shared
                                     Console.WriteLine($"Ugyldigt valg");
                                     break;
                             }
-                            
+
                         }
-                        
+
 
 
 
@@ -320,15 +332,15 @@ namespace Hillerød_Sejlklub.Shared
 
                         }
 
-                    else if (loggedInMedlem.Type == Medlem.MemberType.Medlem)
+                        else if (loggedInMedlem.Type == Medlem.MemberType.Medlem)
                         {
                             RunUI();
                         }
 
 
                         break;
-        
-                        
+
+
 
                     case 7:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
@@ -342,7 +354,7 @@ namespace Hillerød_Sejlklub.Shared
                             Console.ReadKey();
 
                         }
-                       
+
                         else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
 
                         {
@@ -386,7 +398,7 @@ namespace Hillerød_Sejlklub.Shared
 
                             }
                         }
-                
+
 
                         break;
 
@@ -402,7 +414,7 @@ namespace Hillerød_Sejlklub.Shared
 
                             MainMenu();
                         }
-                        
+
                         else if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
 
                         {
@@ -510,7 +522,7 @@ namespace Hillerød_Sejlklub.Shared
 
                         }
                         break;
-                    
+
 
                     case 11:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
@@ -545,7 +557,7 @@ namespace Hillerød_Sejlklub.Shared
                                 {
                                     Console.WriteLine("Beskriv reparationen eller vedligeholdelsen");
                                     string description = Console.ReadLine();
-                                    VedligeholdelsesLog newLog = new VedligeholdelsesLog (1,boatID,loggedInMedlem.MemberId,DateTime.Now, description,false,logType);
+                                    VedligeholdelsesLog newLog = new VedligeholdelsesLog(1, boatID, loggedInMedlem.MemberId, DateTime.Now, description, false, logType);
                                     _bådeRepository.AddMaintenanceLog(boatID, newLog);
                                     Console.WriteLine("Anmeldensen er gemt");
                                     Console.WriteLine($"Navn: {BoatToUpdate.BoatName}");
@@ -569,7 +581,7 @@ namespace Hillerød_Sejlklub.Shared
                                     Console.WriteLine("Tryk en tast for at fortsætte...");
                                     Console.ReadKey();
 
-                               
+
                                 }
                                 else
                                 {
@@ -577,7 +589,7 @@ namespace Hillerød_Sejlklub.Shared
                                 }
                             }
                         }
-                                break;
+                        break;
 
                     case 12:
                         if (loggedInMedlem.Type == Medlem.MemberType.Admin)
@@ -610,6 +622,9 @@ namespace Hillerød_Sejlklub.Shared
                         GetAllEvents();
                         Console.WriteLine("Vil du tilmelde dig til en begivenhed? (ja/nej)");
                         string answer1 = Console.ReadLine();
+                  
+                    try
+                        { 
                         if (answer1 == "ja")
                         {
                             Console.WriteLine("Indtast dit medlemsnummer:");
@@ -631,7 +646,31 @@ namespace Hillerød_Sejlklub.Shared
 
                             }
                         }
-                        break;
+                        else if (answer1 == "nej")
+                        {
+                            Console.WriteLine("Tak for svar, vi ses næste gang!!!");
+                            Console.WriteLine();
+                        }
+                        else
+                        {
+                            throw new ArgumentException();
+                        }
+                }
+
+                            catch(ArgumentException)
+                            {
+                    Console.WriteLine("Jeg forstår ikke dit svar. Skriv ja eller nej.Tryk 4 igen..");
+                    Console.WriteLine();
+                }
+                break;
+
+            
+                
+            
+
+                        
+                
+                        
 
                     case 15:
 
