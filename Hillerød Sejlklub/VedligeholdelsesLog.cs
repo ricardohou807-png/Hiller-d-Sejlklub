@@ -2,9 +2,15 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Hillerød_Sejlklub
+public enum LogType
+
 {
-    public class VedligeholdelsesLog
+    Vedligeholdelse,
+    Reparation,
+    DriftsKlar
+
+}
+public class VedligeholdelsesLog
     {
         public int VedLogId { get; set; }
         public int BoatID { get; set; }
@@ -43,6 +49,6 @@ namespace Hillerød_Sejlklub
         }
             
         }
-    }
+    
 
 
