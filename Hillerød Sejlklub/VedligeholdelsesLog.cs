@@ -39,14 +39,7 @@ public class VedligeholdelsesLog
 
 
 
-        public enum LogType
-
-        {
-            Vedligeholdelse,
-            Reparation,
-            DriftsKlar
-
-        }
+       
             
         }
     
