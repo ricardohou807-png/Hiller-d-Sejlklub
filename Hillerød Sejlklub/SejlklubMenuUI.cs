@@ -37,7 +37,7 @@ namespace Hillerød_Sejlklub.Shared
 
         public void RunUI()
         {
-            Console.WriteLine("Log ind med dit medlemsnummer:");
+            Console.WriteLine("Log ind med et af de følgende medlemsnumre: 1001,1002,1003,1004");
             int memberId = Convert.ToInt32(Console.ReadLine());
 
             try
@@ -59,7 +59,7 @@ namespace Hillerød_Sejlklub.Shared
                     if (loggedInMedlem.Type == Medlem.MemberType.Bestyrelse)
                     {
                         Console.ForegroundColor = ConsoleColor.Green;
-                        Console.WriteLine($"Velkommen {loggedInMedlem.MemberName}! Dejligt at du er her!!");
+                        Console.WriteLine($"Velkommen bestyrelsesmedlem {loggedInMedlem.MemberName}! Dejligt at du er her!!");
                         Console.ResetColor();
                         Console.WriteLine();
                         MainMenu();
@@ -68,7 +68,7 @@ namespace Hillerød_Sejlklub.Shared
                     else
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine($"Velkommen {loggedInMedlem.MemberName}!");
+                        Console.WriteLine($"Velkommen {loggedInMedlem.MemberName}! Dejligt at du er her!");
                         Console.ResetColor();
                         Console.WriteLine();
                         MainMenu();
@@ -124,7 +124,7 @@ namespace Hillerød_Sejlklub.Shared
                         Console.ForegroundColor = ConsoleColor.Blue;
                         Console.WriteLine("Tak fordi at har booke en båd:");
                         Console.ResetColor();
-                        _bookingRepository.BookBoat(loggedInMedlem);
+                       _bookingRepository.BookBoat(loggedInMedlem);
                         Console.ResetColor();
 
                         Console.WriteLine("\nTryk på en tast for at fortsætte...");
@@ -134,9 +134,7 @@ namespace Hillerød_Sejlklub.Shared
 
 
                     case 2:
-                        //  Console.WriteLine("Her er alle bådene:");
-                        //  GetAllBoats();
-                        //    
+                        
                         Console.Clear();
                         Console.WriteLine("Både der sejler med forventet ankomst:");
                         Getactiveboat();
@@ -1012,18 +1010,19 @@ namespace Hillerød_Sejlklub.Shared
             }   
 }
 
-        public void Getactiveboat() 
+        public void Getactiveboat()
+    
         {
 
-            foreach (Booking booking in _bookingRepository.Getactiveboat())
-            {
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.WriteLine(booking);
-                Console.ResetColor();
-            }
-            Console.WriteLine();
-            Console.WriteLine();
-            Console.WriteLine();
+           foreach (Booking booking in _bookingRepository.Getactiveboat())
+         {
+           Console.ForegroundColor = ConsoleColor.Blue;
+         Console.WriteLine(booking);
+        Console.ResetColor();
+        }
+        Console.WriteLine();
+        Console.WriteLine();
+        Console.WriteLine();
 
         }
 

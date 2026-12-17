@@ -42,7 +42,7 @@ public class Booking
 
  public override string ToString()
         {
-        return $"Båd {BoatId} med forventet ankomst {BookingEndTime} til {Havn}";
+        return $"Båd {BoatId} med forventet ankomst {BookingEndTime:dd-MM-yyyy HH:mm} til {Havn}";
         }
 
 }

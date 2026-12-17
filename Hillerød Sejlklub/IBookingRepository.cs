@@ -17,5 +17,6 @@ namespace Hillerød_Sejlklub
         public List<Booking> Getactiveboat();
 
         List<Booking> GetBookings();
+        public List<Booking> GetactiveBoat();
     }
  }

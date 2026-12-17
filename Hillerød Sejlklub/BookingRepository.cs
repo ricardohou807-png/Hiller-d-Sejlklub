@@ -13,28 +13,24 @@ namespace Hillerød_Sejlklub
 
         
         //Metode til at finde både som er ude at sejlepå nuværende tidspunkt
-        public List<Booking> Getactiveboat()
-        //public void Getactiveboat(string BoatName)
+       
+            public List<Booking> Getactiveboat()
         {
             List<Booking> activeBoats = new();
+
             foreach (Booking booking in bookings.Values)
-                            {
-                if (booking.BookingStartTime <= DateTime.Now && booking.ReturEndTime == null && booking.Activebooking == true && booking.BookingKategori == BookingType.Booking)
+            {
+                if (booking.BookingEndTime >= DateTime.Now &&
+                    booking.ReturEndTime == null &&
+                    booking.BookingKategori == BookingType.Booking)
                 {
                     activeBoats.Add(booking);
                 }
-                //else
-                //{
-                //    Console.WriteLine("Er hjemme");
-                //}
-             }
+            }
+
             return activeBoats;
-        
-
-
         }
-
-
+       
         //Book en båd, ved indlogning får vi memberId og dermed adgang til MemberName
         //Vælg et tidspunkt for sejllads og vælg hvilke både som er ledige
         //indtast bånummeret og lav en booking
@@ -70,25 +66,57 @@ namespace Hillerød_Sejlklub
                 Console.WriteLine("Indtast sluttidspunkt (dd-MM-yyyy HH:mm)");
                 string? slutTime = Console.ReadLine();
                 validslutTime = DateTime.TryParseExact(slutTime, "dd-MM-yyyy HH:mm", null, System.Globalization.DateTimeStyles.None, out slutDato);
-                
-                    if (validslutTime == false || slutDato <= startDato)
+
+                if (validslutTime == false || slutDato <= startDato)
                 {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Ugyldigt sluttidspunkt. Prøv igen.");
-                        Console.ResetColor();
-                    }
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Ugyldigt sluttidspunkt. Prøv igen.");
+                    Console.ResetColor();
+                }
             }
-            
+            Console.WriteLine("Indtast bookingnummer:");
+            int bookingId = Convert.ToInt32(Console.ReadLine());
+
+            // BoatId
+            Console.WriteLine("Indtast nummeret på båden, du vil booke:");
+            int boatId = Convert.ToInt32(Console.ReadLine());
+
+            // Havn
+            Console.WriteLine("Indtast havnen, hvor båden skal afleveres:");
+            string havn = Console.ReadLine() ?? "";
+
+            // Activebooking
+            bool activebooking = false;
+
+            // BookingKategori
+            BookingType bookingKategori = BookingType.Booking;
+
+            Booking newBooking = new Booking(bookingId,memberId,boatId,havn,startDato.ToString("dd-MM-yyyy HH:mm"),slutDato.ToString("dd-MM-yyyy HH:mm"),activebooking,bookingKategori);
+
+            addBooking(newBooking);
+
             Console.ForegroundColor = ConsoleColor.Blue;
+           
             Console.WriteLine("Tak for at du har booket en båd:");
-       
+            Console.WriteLine($"Medlem: {loggedInMedlem.MemberName}");
+            Console.WriteLine($"Medlemsnummer: {memberId}");
+            Console.WriteLine($"Din booking starter: {startDato:dd-MM-yyyy HH:mm}");
+            Console.WriteLine($"Din booking slutter: {slutDato:dd-MM-yyyy HH:mm}");
+
         }
 
+        public List<Booking> GetactiveBoat()
+        {
+            return bookings.Values
+                .Where(b => b.BookingEndTime >= DateTime.Now &&
+                            b.BookingKategori == BookingType.Booking)
+                .ToList();
+        }
 
-       public void addBooking(Booking booking)
+        public void addBooking(Booking booking)
        {
             bookings.Add(booking.BookingId, booking);
-
+           
         }
 
         public List<Booking> GetBookings()
