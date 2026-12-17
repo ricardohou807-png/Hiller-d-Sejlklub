@@ -979,10 +979,12 @@ namespace Hillerød_Sejlklub.Shared
                 // Printer bådens anmeldelser
                 foreach (VedligeholdelsesLog report in boat.reports)
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine($"Dato: {report.ReportDate:dd-MM-yyyy}");
                     Console.WriteLine($"Type: {report.Type}");
                     Console.WriteLine($"Fejl: {report.Description}");
                     Console.WriteLine($"Løst: {(report.IsResolved ? "Ja" : "Nej")}");
+                    Console.ResetColor();
                     Console.WriteLine();
                 }
 
