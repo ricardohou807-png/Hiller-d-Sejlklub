@@ -42,8 +42,8 @@ bådRepository.AddBoat(new Både(105, "Havstrygeren", "6.0", "Sejlbåd", 1.50, 2
 
 
 IBegivenhederRepository begivenhederRepository = new BegivenhederRepository();
-begivenhederRepository.AddEvent(new Begivenheder("Sommerfest", "Vi fejrer Sankt Hans", new DateTime(2026, 6, 15, 18, 00, 00), new DateTime(2026, 6, 15, 22, 00, 00), "Hillerød Sejlklub"));
-begivenhederRepository.AddEvent(new Begivenheder("Påskefrokost","Vi hygger os", new DateTime(2026, 4, 5, 13, 00, 00), new DateTime(2026, 4, 5, 18, 00, 00), "Hillerød Sejlklub"));
+begivenhederRepository.AddEvent(new Begivenheder("Sommerfest", "Vi fejrer Sankt Hans", new DateTime(2027, 6, 15, 18, 00, 00), new DateTime(2026, 6, 14, 22, 00, 00), "Hillerød Sejlklub"));
+begivenhederRepository.AddEvent(new Begivenheder("Påskefrokost","Vi hygger os", new DateTime(2027, 4, 4, 13, 00, 00), new DateTime(2026, 4, 5, 18, 00, 00), "Hillerød Sejlklub"));
 
 
 VedligeholdelsesLog report1 = new VedligeholdelsesLog(1, 101, 1001, new DateTime(2026, 12, 13,18,00,00), "Motor skal skiftes", false, VedligeholdelsesLog.LogType.Reparation);
